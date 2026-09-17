@@ -4,213 +4,243 @@
 <head>
     <meta charset="UTF-8">
     <title>健康記録編集</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <h1>健康記録編集</h1>
+    <div class="container">
 
-    <!-- 健康記録編集フォーム -->
-    <form th:action="@{/pets/{petId}/records/edit/{id}
-            (petId=${pet.id}, id=${healthRecord.id})}"
-          method="post"
-          th:object="${healthRecord}">
+        <h1>🐾 健康記録編集</h1>
 
-        <!-- 記録日 -->
-        <p>
-            <label>記録日：</label>
-
-            <input type="date"
-                   th:field="*{recordDate}">
-
-            <!-- 記録日のエラー表示 -->
-            <span th:if="${#fields.hasErrors('recordDate')}"
-                  th:errors="*{recordDate}">
-            </span>
+        <p class="subtitle">
+            <span th:text="${pet.name}">ペット名</span>の健康記録を編集します
         </p>
 
 
-        <!-- 体重 -->
-        <p>
-            <label>体重：</label>
-
-            <input type="number"
-                   step="0.1"
-                   th:field="*{weight}">
-
-            kg
-
-            <!-- 体重のエラー表示 -->
-            <span th:if="${#fields.hasErrors('weight')}"
-                  th:errors="*{weight}">
-            </span>
-        </p>
+        <!-- 健康記録編集フォーム -->
+        <form class="form-card health-form"
+              th:action="@{/pets/{petId}/records/edit/{id}
+              (petId=${pet.id}, id=${healthRecord.id})}"
+              method="post"
+              th:object="${healthRecord}">
 
 
-        <!-- うんちの状態 -->
-        <p>
-            <label>うんちの状態：</label>
+            <!-- 記録日 -->
+            <div class="form-group">
 
-            <label>
-                <input type="radio"
-                       th:field="*{poopCondition}"
-                       value="良好">
-                良好
-            </label>
+                <label>記録日</label>
 
-            <label>
-                <input type="radio"
-                       th:field="*{poopCondition}"
-                       value="普通">
-                普通
-            </label>
+                <input type="date"
+                       th:field="*{recordDate}">
 
-            <label>
-                <input type="radio"
-                       th:field="*{poopCondition}"
-                       value="軟便">
-                軟便
-            </label>
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('recordDate')}"
+                      th:errors="*{recordDate}">
+                </span>
 
-            <label>
-                <input type="radio"
-                       th:field="*{poopCondition}"
-                       value="下痢">
-                下痢
-            </label>
-
-            <label>
-                <input type="radio"
-                       th:field="*{poopCondition}"
-                       value="なし">
-                なし
-            </label>
-
-            <!-- うんちの状態のエラー表示 -->
-            <span th:if="${#fields.hasErrors('poopCondition')}"
-                  th:errors="*{poopCondition}">
-            </span>
-        </p>
+            </div>
 
 
-        <!-- おしっこの回数 -->
-        <p>
-            <label>おしっこの回数：</label>
+            <!-- 体重 -->
+            <div class="form-group">
 
-            <input type="number"
-                   min="0"
-                   th:field="*{urinationCount}">
+                <label>体重（kg）</label>
 
-            回
+                <input type="number"
+                       step="0.1"
+                       th:field="*{weight}">
 
-            <!-- おしっこの回数のエラー表示 -->
-            <span th:if="${#fields.hasErrors('urinationCount')}"
-                  th:errors="*{urinationCount}">
-            </span>
-        </p>
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('weight')}"
+                      th:errors="*{weight}">
+                </span>
 
-
-        <!-- 嘔吐 -->
-        <p>
-            <label>嘔吐：</label>
-
-            <label>
-                <input type="radio"
-                       th:field="*{vomiting}"
-                       value="false">
-                なし
-            </label>
-
-            <label>
-                <input type="radio"
-                       th:field="*{vomiting}"
-                       value="true">
-                あり
-            </label>
-
-            <!-- 嘔吐のエラー表示 -->
-            <span th:if="${#fields.hasErrors('vomiting')}"
-                  th:errors="*{vomiting}">
-            </span>
-        </p>
+            </div>
 
 
-        <!-- 食事量（朝） -->
-        <p>
-            <label>食事量（朝）：</label>
+            <!-- うんちの状態 -->
+            <div class="form-group">
 
-            <input type="number"
-                   min="1"
-                   th:field="*{morningFoodAmount}">
+                <label>うんちの状態</label>
 
-            g
+                <div class="choice-group">
 
-            <label>
-                <input type="checkbox"
-                       th:field="*{morningNoMeal}">
-                食べてない
-            </label>
+                    <label>
+                        <input type="radio"
+                               th:field="*{poopCondition}"
+                               value="良好">
+                        良好
+                    </label>
 
-            <!-- 朝の食事量のエラー表示 -->
-            <span th:if="${#fields.hasErrors('morningFoodAmount')}"
-                  th:errors="*{morningFoodAmount}">
-            </span>
-        </p>
+                    <label>
+                        <input type="radio"
+                               th:field="*{poopCondition}"
+                               value="普通">
+                        普通
+                    </label>
 
+                    <label>
+                        <input type="radio"
+                               th:field="*{poopCondition}"
+                               value="軟便">
+                        軟便
+                    </label>
 
-        <!-- 食事量（晩） -->
-        <p>
-            <label>食事量（晩）：</label>
+                    <label>
+                        <input type="radio"
+                               th:field="*{poopCondition}"
+                               value="下痢">
+                        下痢
+                    </label>
 
-            <input type="number"
-                   min="1"
-                   th:field="*{eveningFoodAmount}">
+                    <label>
+                        <input type="radio"
+                               th:field="*{poopCondition}"
+                               value="なし">
+                        なし
+                    </label>
 
-            g
+                </div>
 
-            <label>
-                <input type="checkbox"
-                       th:field="*{eveningNoMeal}">
-                食べてない
-            </label>
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('poopCondition')}"
+                      th:errors="*{poopCondition}">
+                </span>
 
-            <!-- 晩の食事量のエラー表示 -->
-            <span th:if="${#fields.hasErrors('eveningFoodAmount')}"
-                  th:errors="*{eveningFoodAmount}">
-            </span>
-        </p>
-
-
-        <!-- メモ -->
-        <p>
-            <label>メモ：</label>
-
-            <textarea th:field="*{memo}"
-                      rows="4"
-                      cols="40"></textarea>
-
-            <!-- メモのエラー表示 -->
-            <span th:if="${#fields.hasErrors('memo')}"
-                  th:errors="*{memo}">
-            </span>
-        </p>
+            </div>
 
 
-        <!-- 更新ボタン -->
-        <button type="submit">
-            更新
-        </button>
+            <!-- おしっこの回数 -->
+            <div class="form-group">
 
-    </form>
+                <label>おしっこの回数（回）</label>
+
+                <input type="number"
+                       min="0"
+                       th:field="*{urinationCount}">
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('urinationCount')}"
+                      th:errors="*{urinationCount}">
+                </span>
+
+            </div>
 
 
-    <!-- 健康記録画面へ戻る -->
-    <p>
-        <a th:href="@{/pets/{petId}/records
-            (petId=${pet.id}, date=${healthRecord.recordDate})}">
-            健康記録一覧へ戻る
-        </a>
-    </p>
+            <!-- 嘔吐 -->
+            <div class="form-group">
+
+                <label>嘔吐</label>
+
+                <div class="choice-group">
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{vomiting}"
+                               value="false">
+                        なし
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               th:field="*{vomiting}"
+                               value="true">
+                        あり
+                    </label>
+
+                </div>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('vomiting')}"
+                      th:errors="*{vomiting}">
+                </span>
+
+            </div>
+
+
+            <!-- 食事量（朝） -->
+            <div class="form-group">
+
+                <label>食事量（朝）（g）</label>
+
+                <input type="number"
+                       min="0"
+                       th:field="*{morningFoodAmount}">
+
+                <label class="checkbox-label">
+                    <input type="checkbox"
+                           th:field="*{morningNoMeal}">
+                    食べてない
+                </label>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('morningFoodAmount')}"
+                      th:errors="*{morningFoodAmount}">
+                </span>
+
+            </div>
+
+
+            <!-- 食事量（晩） -->
+            <div class="form-group">
+
+                <label>食事量（晩）（g）</label>
+
+                <input type="number"
+                       min="0"
+                       th:field="*{eveningFoodAmount}">
+
+                <label class="checkbox-label">
+                    <input type="checkbox"
+                           th:field="*{eveningNoMeal}">
+                    食べてない
+                </label>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('eveningFoodAmount')}"
+                      th:errors="*{eveningFoodAmount}">
+                </span>
+
+            </div>
+
+
+            <!-- メモ -->
+            <div class="form-group">
+
+                <label>メモ</label>
+
+                <textarea th:field="*{memo}"
+                          rows="4"></textarea>
+
+                <span class="error-message"
+                      th:if="${#fields.hasErrors('memo')}"
+                      th:errors="*{memo}">
+                </span>
+
+            </div>
+
+
+            <!-- ボタン -->
+            <div class="form-actions">
+
+                <button class="btn-submit" type="submit">
+                    更新
+                </button>
+
+                <a class="btn-back"
+                   th:href="@{/pets/{petId}/records
+                   (petId=${pet.id}, date=${healthRecord.recordDate})}">
+                    健康記録一覧へ戻る
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </body>
 

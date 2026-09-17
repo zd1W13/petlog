@@ -4,92 +4,109 @@
 <head>
     <meta charset="UTF-8">
     <title>フード管理</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <h1>フード管理</h1>
+    <div class="container">
 
-    <!-- ペット名を表示 -->
-    <h2 th:text="${pet.name} + ' のフード'">くるみのフード</h2>
+        <h1>🐾 フード管理</h1>
 
-    <!-- フード給餌量計算画面へ -->
-     <a th:href="@{/pets/{petId}/foods/calculation(petId=${pet.id})}">
-        フード給餌量計算
-     </a>
-
-     <br><br>
-
-     <!-- フード登録画面へ -->
-      <a th:href="@{/pets/{petId}/foods/add(petId=${pet.id})}">
-        フード登録
-      </a>
-
-      <!-- 登録されているフードがない場合 -->
-       <p th:if="${#lists.isEmpty(foodList)}">
-        フードが登録されていません。
-       </p>
-
-       <!-- フード一覧 -->
-        <div th:each="food : ${foodList}">
-
-            <hr>
-
-         <!-- フード名 -->
-        <h3 th:text="${food.foodName}">
-            ロイヤルカナン
-        </h3>
-
-        <!-- カロリー -->
-        <p>
-            カロリー：
-            <span th:text="${food.calorie}">385</span>
-            kcal / 100g
-        </p>
-
-        <!-- 食いつき -->
-        <p>
-            食いつき：
-            <span th:text="${food.palatability}">5</span>
-            / 5
-        </p>
-
-        <!-- メモ -->
-        <p>
-            メモ：
-            <span th:text="${food.memo}">よく食べる</span>
+        <p class="subtitle">
+            <span th:text="${pet.name}">ペット名</span>のフードを管理します
         </p>
 
 
-        <!-- 編集画面へ -->
-        <a th:href="@{/pets/{petId}/foods/edit/{id}
-                    (petId=${pet.id}, id=${food.id})}">
-            編集
-        </a>
+        <!-- 上部ナビゲーション -->
+        <div class="food-nav">
+
+            <!-- フード給餌量計算画面へ -->
+            <a class="food-calc" th:href="@{/pets/{petId}/foods/calculation(petId=${pet.id})}">
+                フード給餌量計算
+            </a>
+
+            <!-- フード登録画面へ -->
+            <a class="food-add" th:href="@{/pets/{petId}/foods/add(petId=${pet.id})}">
+                ＋ フード登録
+            </a>
+
+            <!-- ペット詳細画面へ -->
+            <a class="food-back" th:href="@{/pets/{petId}(petId=${pet.id})}">
+                ペット詳細へ戻る
+            </a>
+
+        </div>
 
 
-        <!-- フード削除 -->
-        <form th:action="@{/pets/{petId}/foods/delete/{id}
-                         (petId=${pet.id}, id=${food.id})}"
-              method="post"
-              style="display:inline;">
+        <!-- 登録されているフードがない場合 -->
+        <p class="no-food" th:if="${#lists.isEmpty(foodList)}">
+            フードが登録されていません。
+        </p>
 
-            <button type="submit"
-                    onclick="return confirm('このフードを削除しますか？');">
-                削除
-            </button>
 
-        </form>
+        <!-- フード一覧 -->
+        <div class="food-card" th:each="food : ${foodList}">
+
+            <!-- フード名 -->
+            <h2 th:text="${food.foodName}">
+                ロイヤルカナン
+            </h2>
+
+
+            <!-- カロリー -->
+            <p>
+                <strong>カロリー：</strong>
+                <span th:text="${food.calorie}">
+                    385
+                </span>
+                kcal / 100g
+            </p>
+
+
+            <!-- 食いつき -->
+            <p>
+                <strong>食いつき：</strong>
+                <span th:text="${'★'.repeat(food.palatability) + '☆'.repeat(5 - food.palatability)}">
+                    ★★★★★
+                </span>
+            </p>
+
+
+            <!-- メモ -->
+            <p>
+                <strong>メモ：</strong>
+                <span th:text="${food.memo}">
+                    よく食べる
+                </span>
+            </p>
+
+
+            <!-- 編集・削除 -->
+            <div class="food-actions">
+
+                <a class="btn btn-edit" th:href="@{/pets/{petId}/foods/edit/{id}
+                   (petId=${pet.id}, id=${food.id})}">
+                    編集
+                </a>
+
+
+                <form th:action="@{/pets/{petId}/foods/delete/{id}
+                      (petId=${pet.id}, id=${food.id})}" method="post" style="display:inline;">
+
+                    <button class="btn btn-delete" type="submit" onclick="return confirm('このフードを削除しますか？');">
+                        削除
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     </div>
-
-
-    <br><br>
-
-    <!-- ペット詳細画面へ戻る -->
-    <a th:href="@{/pets/{petId}(petId=${pet.id})}">
-        ペット詳細へ戻る
-    </a>
 
 </body>
 

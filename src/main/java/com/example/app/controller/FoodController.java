@@ -170,7 +170,7 @@ public class FoodController {
     }
 
 
-    // 「計算」ボタンを押したときの処理
+ // 「計算」ボタンを押したときの処理
     @PostMapping("/calculation")
     public String calculateFeedingAmount(
             @PathVariable Integer petId,
@@ -180,8 +180,34 @@ public class FoodController {
         // ペット情報を取得する
         Pet pet = petService.getPetById(petId);
 
+        // ペット情報とフード一覧を画面に渡す
+        model.addAttribute("pet", pet);
+        model.addAttribute(
+                "foodList",
+                foodService.getFoodList(petId));
+
+        // フードが選択されていない場合
+        if (foodId == null) {
+
+            model.addAttribute(
+                    "calculationError",
+                    "フードを選択してください。");
+
+            return "foods/calculation";
+        }
+
         // 選択されたフードの情報を取得する
         Food food = foodService.getFoodById(foodId);
+
+        // フードが取得できなかった場合
+        if (food == null) {
+
+            model.addAttribute(
+                    "calculationError",
+                    "フードを選択してください。");
+
+            return "foods/calculation";
+        }
 
         // 最新の健康記録を取得する
         HealthRecord latestRecord =
@@ -218,7 +244,7 @@ public class FoodController {
 
             } catch (IllegalArgumentException e) {
 
-                // 犬・猫以外の場合はメッセージを画面に渡す
+                // 計算できない場合はメッセージを画面に渡す
                 model.addAttribute(
                         "calculationError",
                         e.getMessage());
@@ -231,12 +257,6 @@ public class FoodController {
                     "calculationError",
                     "健康記録に体重を登録してください。");
         }
-
-        // ペット情報とフード一覧を画面に渡す
-        model.addAttribute("pet", pet);
-        model.addAttribute(
-                "foodList",
-                foodService.getFoodList(petId));
 
         return "foods/calculation";
     }

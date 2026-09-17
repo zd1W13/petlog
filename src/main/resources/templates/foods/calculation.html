@@ -4,61 +4,114 @@
 <head>
     <meta charset="UTF-8">
     <title>フード給餌量計算</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <h1>フード給餌量計算</h1>
+    <div class="container">
 
-    <!-- 選択中のペット名を表示する -->
-    <p th:text="${pet.name}">ペット名</p>
+        <h1>🐾 フード給餌量計算</h1>
 
-    <!-- 給餌量を計算するときに使用するフードを選択する -->
-    <form method="post" th:action="@{/pets/{petId}/foods/calculation(petId=${pet.id})}">
-
-        <label for="foodId">フード</label>
-
-        <select name="foodId" id="foodId">
-            <option value="">選択してください</option>
-
-            <!-- このペットに登録されているフードを一覧表示する -->
-            <option th:each="food : ${foodList}" th:value="${food.id}" th:text="${food.foodName}">
-            </option>
-        </select>
-
-        <button type="submit">計算</button>
-    </form>
-
-    <!-- 計算結果を表示する -->
-    <div th:if="${dailyCalories != null}">
-
-        <h3>【計算結果】</h3>
-
-        <p>
-            1日のカロリー
-            <span th:text="${dailyCalories}">kcal</span>
+        <p class="subtitle">
+            <span th:text="${pet.name}">ペット名</span>の1日の適正な給餌量を計算します
         </p>
 
-        <p>
-            １日の給餌量
-            <span th:text="${feedingAmount}">g</span>
-        </p>
 
-        <p>
-            ※計算結果は目安です。<br>
-            ペットの健康状態や体型等に応じて調整してください。
+        <!-- フード選択 -->
+        <form class="form-card calculation-form"
+              method="post"
+              th:action="@{/pets/{petId}/foods/calculation(petId=${pet.id})}">
+
+            <div>
+
+                <label for="foodId">計算するフード</label>
+
+                <select name="foodId" id="foodId">
+
+                    <option value="">
+                        選択してください
+                    </option>
+
+                    <option th:each="food : ${foodList}"
+                            th:value="${food.id}"
+                            th:text="${food.foodName}">
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button class="btn-submit calc-submit"
+                        type="submit">
+                    計算
+                </button>
+
+                <a class="btn-back"
+                   th:href="@{/pets/{petId}/foods(petId=${pet.id})}">
+                    フード管理へ戻る
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- 計算結果 -->
+        <section class="calculation-result"
+                 th:if="${dailyCalories != null}">
+
+            <h2>計算結果</h2>
+
+            <div class="result-item">
+
+                <span class="result-label">
+                    1日の必要カロリー
+                </span>
+
+                <strong>
+                    <span th:text="${dailyCalories}">0</span>
+                    kcal
+                </strong>
+
+            </div>
+
+
+            <div class="result-item">
+
+                <span class="result-label">
+                    1日の給餌量
+                </span>
+
+                <strong>
+                    <span th:text="${feedingAmount}">0</span>
+                    g
+                </strong>
+
+            </div>
+
+
+            <p class="calculation-note">
+                ※計算結果は目安です。<br>
+                ペットの健康状態や体型等に応じて調整してください。
+            </p>
+
+        </section>
+
+
+        <!-- 犬・猫以外の場合 -->
+        <p class="calculation-error"
+           th:if="${calculationError != null}"
+           th:text="${calculationError}">
         </p>
 
     </div>
 
-    <!-- 犬・猫以外の場合にメッセージを表示する -->
-    <p th:if="${calculationError != null}" th:text="${calculationError}">
-    </p>
-
-    <!-- フード管理画面へ戻る -->
-    <a th:href="@{/pets/{petId}/foods(petId=${pet.id})}">
-        フード管理へ戻る
-    </a>
 </body>
 
 </html>

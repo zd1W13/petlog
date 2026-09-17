@@ -4,166 +4,206 @@
 <head>
     <meta charset="UTF-8">
     <title>ペット編集</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <h1>ペット編集</h1>
+    <!-- 画面全体 -->
+    <div class="container">
 
-    <!--
-        ペット情報を編集するフォーム
-        PetControllerから受け取ったpetの情報が
-        各入力欄に最初から表示される
-    -->
-    <form th:action="@{/pets/edit/{id}(id=${pet.id})}" th:object="${pet}" method="post">
+        <h1>🐾 ペット編集</h1>
 
-        <!-- ペット名 -->
-        <div>
-            <label>ペット名</label>
-            <input type="text" th:field="*{name}">
+        <p class="subtitle">
+            ペットの情報を編集します
+        </p>
 
-            <!-- ペット名にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
-        </div>
+        <!--
+            ペット情報を編集するフォーム
+            PetControllerから受け取ったpetの情報が
+            各入力欄に最初から表示される
+        -->
+        <form class="form-card"
+              th:action="@{/pets/edit/{id}(id=${pet.id})}"
+              th:object="${pet}"
+              method="post">
 
-        <!-- 種類 -->
-        <div>
-            <label>種類</label>
-            <select th:field="*{species}">
-                <option value="">選択してください</option>
-                <option value="犬">犬</option>
-                <option value="猫">猫</option>
-                <option value="その他">その他</option>
-            </select>
+            <!-- ペット名 -->
+            <div>
+                <label>ペット名</label>
+                <input type="text" th:field="*{name}">
 
-            <!-- 種類にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('species')}" th:errors="*{species}">
-            </p>
-        </div>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}">
+                </p>
+            </div>
 
-        <!-- 品種 -->
-        <div>
-            <label>品種</label>
-            <input type="text" th:field="*{breed}">
+            <!-- 種類 -->
+            <div>
+                <label>種類</label>
+                <select th:field="*{species}">
+                    <option value="">選択してください</option>
+                    <option value="犬">犬</option>
+                    <option value="猫">猫</option>
+                    <option value="その他">その他</option>
+                </select>
 
-            <!-- 品種にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('breed')}" th:errors="*{breed}">
-            </p>
-        </div>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('species')}"
+                   th:errors="*{species}">
+                </p>
+            </div>
 
-        <!-- 性別 -->
-        <div>
-            <label>性別</label>
-            <select th:field="*{gender}">
-                <option value="">選択してください</option>
-                <option value="MALE">男の子</option>
-                <option value="FEMALE">女の子</option>
-            </select>
+            <!-- 品種 -->
+            <div>
+                <label>品種</label>
+                <input type="text" th:field="*{breed}">
 
-            <!-- 性別にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}">
-            </p>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('breed')}"
+                   th:errors="*{breed}">
+                </p>
+            </div>
 
-        </div>
+            <!-- 性別 -->
+            <div>
+                <label>性別</label>
+                <select th:field="*{gender}">
+                    <option value="">選択してください</option>
+                    <option value="MALE">男の子</option>
+                    <option value="FEMALE">女の子</option>
+                </select>
 
-        <!-- 生年月日 -->
-        <div>
-            <label>生年月日</label>
-            <input type="date" th:field="*{birthDate}">
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('gender')}"
+                   th:errors="*{gender}">
+                </p>
+            </div>
 
-            <!-- 生年月日にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}">
-            </p>
-        </div>
+            <!-- 生年月日 -->
+            <div>
+                <label>生年月日</label>
+                <input type="date" th:field="*{birthDate}">
 
-        <!-- 体高 -->
-        <div>
-            <label>体高（cm）</label>
-            <input type="number" step="0.1" th:field="*{height}">
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('birthDate')}"
+                   th:errors="*{birthDate}">
+                </p>
+            </div>
 
-            <!-- 体高にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('height')}" th:errors="*{height}">
-            </p>
-        </div>
+            <!-- 体高 -->
+            <div>
+                <label>体高（cm）</label>
+                <input type="number"
+                       step="0.1"
+                       th:field="*{height}">
 
-        <!-- 首回り -->
-        <div>
-            <label>首回り（cm）</label>
-            <input type="number" step="0.1" th:field="*{neckSize}">
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('height')}"
+                   th:errors="*{height}">
+                </p>
+            </div>
 
-            <!-- 首回りにバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('neckSize')}" th:errors="*{neckSize}">
-            </p>
-        </div>
+            <!-- 首回り -->
+            <div>
+                <label>首回り（cm）</label>
+                <input type="number"
+                       step="0.1"
+                       th:field="*{neckSize}">
 
-        <!-- 胴回り -->
-        <div>
-            <label>胴回り（cm）</label>
-            <input type="number" step="0.1" th:field="*{chestSize}">
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('neckSize')}"
+                   th:errors="*{neckSize}">
+                </p>
+            </div>
 
-            <!-- 胴回りにバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('chestSize')}" th:errors="*{chestSize}">
-            </p>
-        </div>
+            <!-- 胴回り -->
+            <div>
+                <label>胴回り（cm）</label>
+                <input type="number"
+                       step="0.1"
+                       th:field="*{chestSize}">
 
-        <!-- 背丈 -->
-        <div>
-            <label>背丈（cm）</label>
-            <input type="number" step="0.1" th:field="*{bodyHeight}">
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('chestSize')}"
+                   th:errors="*{chestSize}">
+                </p>
+            </div>
 
-            <!-- 背丈にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('bodyHeight')}" th:errors="*{bodyHeight}">
-            </p>
+            <!-- 背丈 -->
+            <div>
+                <label>背丈（cm）</label>
+                <input type="number"
+                       step="0.1"
+                       th:field="*{bodyHeight}">
 
-        </div>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('bodyHeight')}"
+                   th:errors="*{bodyHeight}">
+                </p>
+            </div>
 
-        <!-- 避妊・去勢 -->
-        <div>
-            <label>避妊・去勢</label>
-            <select th:field="*{neutered}">
-                <option value="">選択してください</option>
-                <option value="true">済み</option>
-                <option value="false">未実施</option>
-            </select>
+            <!-- 避妊・去勢 -->
+            <div>
+                <label>避妊・去勢</label>
+                <select th:field="*{neutered}">
+                    <option value="">選択してください</option>
+                    <option value="true">済み</option>
+                    <option value="false">未実施</option>
+                </select>
 
-            <!-- 避妊・去勢にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('neutered')}" th:errors="*{neutered}">
-            </p>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('neutered')}"
+                   th:errors="*{neutered}">
+                </p>
+            </div>
 
-        </div>
+            <!-- 活動量 -->
+            <div>
+                <label>活動量</label>
+                <select th:field="*{activityLevel}">
+                    <option value="">選択してください</option>
+                    <option value="LOW">少ない</option>
+                    <option value="NORMAL">普通</option>
+                    <option value="HIGH">多い</option>
+                </select>
 
-        <!-- 活動量 -->
-        <div>
-            <label>活動量</label>
-            <select th:field="*{activityLevel}">
-                <option value="">選択してください</option>
-                <option value="LOW">少ない</option>
-                <option value="NORMAL">普通</option>
-                <option value="HIGH">多い</option>
-            </select>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('activityLevel')}"
+                   th:errors="*{activityLevel}">
+                </p>
+            </div>
 
-            <!-- 活動量にバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('activityLevel')}" th:errors="*{activityLevel}">
-            </p>
-        </div>
+            <!-- メモ -->
+            <div>
+                <label>メモ</label>
+                <textarea th:field="*{memo}"></textarea>
 
-        <!-- メモ -->
-        <div>
-            <label>メモ</label>
-            <textarea th:field="*{memo}"></textarea>
+                <p class="error-message"
+                   th:if="${#fields.hasErrors('memo')}"
+                   th:errors="*{memo}">
+                </p>
+            </div>
 
-            <!-- メモにバリデーションエラーがある場合に表示する -->
-            <p th:if="${#fields.hasErrors('memo')}" th:errors="*{memo}">
-            </p>
-        </div>
+            <!-- ボタン -->
+            <div class="form-actions">
 
-        <!-- 編集した内容をDBへ保存する -->
-        <button type="submit">更新</button>
+                <button class="btn-submit" type="submit">
+                    更新
+                </button>
 
-        <!-- 更新せずTOP画面へ戻る -->
-        <a th:href="@{/}">TOPへ戻る</a>
+                <a class="btn-back" th:href="@{/}">
+                    TOPへ戻る
+                </a>
 
-    </form>
+            </div>
+
+        </form>
+
+    </div>
 
 </body>
 

@@ -4,409 +4,409 @@
 <head>
     <meta charset="UTF-8">
     <title>健康記録</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <h1>健康記録</h1>
+    <div class="container">
 
-    <!-- 対象ペット名 -->
-    <h2 th:text="${pet.name} + ' の健康記録'">
-        ペットの健康記録
-    </h2>
+        <h1>🐾 健康記録</h1>
 
-    <!-- 上部ナビゲーション -->
-    <div>
-
-        <!-- 健康記録登録画面へ -->
-        <a th:href="@{/pets/{petId}/records/add(petId=${pet.id})}">
-            ＋健康記録を登録
-        </a>
-
-        <!-- ペット詳細画面へ戻る -->
-        <a th:href="@{/pets/{id}(id=${pet.id})}">
-            ペット詳細へ戻る
-        </a>
-
-    </div>
-
-    <hr>
-
-
-    <!-- ========================= -->
-    <!-- 選択日の健康記録 -->
-    <!-- ========================= -->
-
-    <h2>健康記録詳細</h2>
-
-    <p>
-        <strong>日付：</strong>
-        <span th:text="${selectedDate}">2026-09-09</span>
-    </p>
-
-
-    <!-- 健康記録が存在する場合 -->
-    <div th:if="${selectedRecord != null}">
-
-        <!-- 体重 -->
-        <p>
-            <strong>体重：</strong>
-            <span th:text="${selectedRecord.weight}">0</span> kg
+        <!-- 対象ペット名 -->
+        <p class="subtitle">
+            <span th:text="${pet.name}">ペット名</span>の毎日の記録
         </p>
 
 
-        <!-- うんちの状態 -->
-        <p>
-            <strong>うんちの状態：</strong>
-            <span th:text="${selectedRecord.poopCondition}">
-                普通
-            </span>
-        </p>
+        <!-- 上部ナビゲーション -->
+        <div class="record-nav">
+
+            <!-- 健康記録登録画面へ -->
+            <a class="record-add"
+               th:href="@{/pets/{petId}/records/add(petId=${pet.id})}">
+                ＋ 健康記録を登録
+            </a>
+
+            <!-- ペット詳細画面へ戻る -->
+            <a class="record-back"
+               th:href="@{/pets/{id}(id=${pet.id})}">
+                ペット詳細へ戻る
+            </a>
+
+        </div>
 
 
-        <!-- おしっこの回数 -->
-        <p>
-            <strong>おしっこの回数：</strong>
-            <span th:text="${selectedRecord.urinationCount}">
-                0
-            </span>
-            回
-        </p>
+        <!-- ========================= -->
+        <!-- 選択日の健康記録 -->
+        <!-- ========================= -->
 
+        <section class="detail-card">
 
-        <!-- 嘔吐 -->
-        <p>
-            <strong>嘔吐：</strong>
+            <h2>健康記録詳細</h2>
 
-            <span th:if="${selectedRecord.vomiting == true}">
-                あり
-            </span>
-
-            <span th:if="${selectedRecord.vomiting != true}">
-                なし
-            </span>
-        </p>
-
-
-        <!-- 朝の食事量 -->
-        <p>
-            <strong>食事量（朝）：</strong>
-
-            <!-- 食べていない場合 -->
-            <span th:if="${selectedRecord.morningNoMeal == true}">
-                食べていない
-            </span>
-
-            <!-- 食べた場合 -->
-            <span th:if="${selectedRecord.morningNoMeal != true}">
-                <span th:text="${selectedRecord.morningFoodAmount}">
-                    0
+            <p class="record-date">
+                <strong>📅 日付：</strong>
+                <span th:text="${selectedDate}">
+                    2026-09-09
                 </span>
-                g
-            </span>
-        </p>
+            </p>
 
 
-        <!-- 晩の食事量 -->
-        <p>
-            <strong>食事量（晩）：</strong>
+            <!-- 健康記録が存在する場合 -->
+            <div th:if="${selectedRecord != null}">
 
-            <!-- 食べていない場合 -->
-            <span th:if="${selectedRecord.eveningNoMeal == true}">
-                食べていない
-            </span>
-
-            <!-- 食べた場合 -->
-            <span th:if="${selectedRecord.eveningNoMeal != true}">
-                <span th:text="${selectedRecord.eveningFoodAmount}">
-                    0
-                </span>
-                g
-            </span>
-        </p>
+                <!-- 体重 -->
+                <p>
+                    <strong>体重：</strong>
+                    <span th:text="${selectedRecord.weight}">
+                        0
+                    </span>
+                    kg
+                </p>
 
 
-        <!-- メモ -->
-        <p>
-            <strong>メモ：</strong>
-            <span th:text="${selectedRecord.memo}">
-                特になし
-            </span>
-        </p>
+                <!-- うんちの状態 -->
+                <p>
+                    <strong>うんちの状態：</strong>
+                    <span th:text="${selectedRecord.poopCondition}">
+                        普通
+                    </span>
+                </p>
 
 
-        <!-- 編集画面へ -->
-        <a th:href="@{/pets/{petId}/records/edit/{id}
-            (petId=${pet.id}, id=${selectedRecord.id})}">
-            編集
-        </a>
+                <!-- おしっこの回数 -->
+                <p>
+                    <strong>おしっこの回数：</strong>
+                    <span th:text="${selectedRecord.urinationCount}">
+                        0
+                    </span>
+                    回
+                </p>
 
-        <!-- 健康記録を削除する -->
-        <form th:action="@{/pets/{petId}/records/delete/{id}
-        (petId=${pet.id}, id=${selectedRecord.id})}" method="post" style="display:inline;"
-            onsubmit="return confirm('この健康記録を削除しますか？');">
 
-            <button type="submit">
-                削除
-            </button>
+                <!-- 嘔吐 -->
+                <p>
+                    <strong>嘔吐：</strong>
 
-        </form>
+                    <span th:if="${selectedRecord.vomiting == true}">
+                        あり
+                    </span>
+
+                    <span th:if="${selectedRecord.vomiting != true}">
+                        なし
+                    </span>
+                </p>
+
+
+                <!-- 朝の食事量 -->
+                <p>
+                    <strong>食事量（朝）：</strong>
+
+                    <span th:if="${selectedRecord.morningNoMeal == true}">
+                        食べていない
+                    </span>
+
+                    <span th:if="${selectedRecord.morningNoMeal != true}">
+                        <span th:text="${selectedRecord.morningFoodAmount}">
+                            0
+                        </span>
+                        g
+                    </span>
+                </p>
+
+
+                <!-- 晩の食事量 -->
+                <p>
+                    <strong>食事量（晩）：</strong>
+
+                    <span th:if="${selectedRecord.eveningNoMeal == true}">
+                        食べていない
+                    </span>
+
+                    <span th:if="${selectedRecord.eveningNoMeal != true}">
+                        <span th:text="${selectedRecord.eveningFoodAmount}">
+                            0
+                        </span>
+                        g
+                    </span>
+                </p>
+
+
+                <!-- メモ -->
+                <p>
+                    <strong>メモ：</strong>
+                    <span th:text="${selectedRecord.memo}">
+                        特になし
+                    </span>
+                </p>
+
+
+                <!-- 編集・削除 -->
+                <div class="record-actions">
+
+                    <a class="btn btn-edit"
+                       th:href="@{/pets/{petId}/records/edit/{id}
+                       (petId=${pet.id}, id=${selectedRecord.id})}">
+                        編集
+                    </a>
+
+                    <form th:action="@{/pets/{petId}/records/delete/{id}
+                          (petId=${pet.id}, id=${selectedRecord.id})}"
+                          method="post"
+                          style="display:inline;"
+                          onsubmit="return confirm('この健康記録を削除しますか？');">
+
+                        <button class="btn btn-delete" type="submit">
+                            削除
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- 健康記録がない場合 -->
+            <div th:if="${selectedRecord == null}">
+
+                <p class="no-record">
+                    この日の健康記録はまだ登録されていません。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================= -->
+        <!-- 過去の健康記録カレンダー -->
+        <!-- ========================= -->
+
+        <section class="detail-card">
+
+            <h2>過去の健康記録</h2>
+
+            <!-- 前月・次月 -->
+            <div class="calendar-nav">
+
+                <button type="button" id="prevMonth">
+                    ＜ 前月
+                </button>
+
+                <strong id="calendarTitle"></strong>
+
+                <button type="button" id="nextMonth">
+                    次月 ＞
+                </button>
+
+            </div>
+
+
+            <!-- カレンダー本体 -->
+            <table id="calendar">
+
+                <thead>
+                    <tr>
+                        <th>日</th>
+                        <th>月</th>
+                        <th>火</th>
+                        <th>水</th>
+                        <th>木</th>
+                        <th>金</th>
+                        <th>土</th>
+                    </tr>
+                </thead>
+
+                <tbody id="calendarBody">
+                </tbody>
+
+            </table>
+
+        </section>
 
     </div>
 
 
+    <!-- DBに登録されている健康記録の日付をJavaScriptへ渡す -->
+    <script th:inline="javascript">
 
-    <!-- 健康記録がない場合 -->
-    <div th:if="${selectedRecord == null}">
+        /*
+         * HealthRecordの一覧から、
+         * 「記録が存在する日付」だけを取り出す。
+         */
+        const recordDates = [
+            /*[# th:each="record : ${recordList}"]*/
+            /*[[${record.recordDate}]]*/,
+            /*[/]*/
+        ];
 
-        <p>
-            この日の健康記録はまだ登録されていません。
-        </p>
+        // URL作成に使うペットID
+        const petId = /*[[${pet.id}]]*/ 0;
 
-    </div>
-
-    <hr>
-
-
-    <!-- ========================= -->
-<!-- 過去の健康記録カレンダー -->
-<!-- ========================= -->
-
-<h2>過去の健康記録</h2>
-
-<!-- 前月・次月へ移動するボタン -->
-<div>
-    <button type="button" id="prevMonth">
-        ＜ 前月
-    </button>
-
-    <strong id="calendarTitle"></strong>
-
-    <button type="button" id="nextMonth">
-        次月 ＞
-    </button>
-</div>
-
-<br>
-
-<!-- カレンダー本体 -->
-<table border="1" id="calendar">
-
-    <thead>
-        <tr>
-            <th>日</th>
-            <th>月</th>
-            <th>火</th>
-            <th>水</th>
-            <th>木</th>
-            <th>金</th>
-            <th>土</th>
-        </tr>
-    </thead>
-
-    <!-- JavaScriptで日付を入れる -->
-    <tbody id="calendarBody">
-    </tbody>
-
-</table>
+        // 現在表示している日付
+        const selectedDate = new Date(
+            /*[[${selectedDate}]]*/ '2026-09-09'
+        );
 
 
-<!-- DBに登録されている健康記録の日付をJavaScriptへ渡す -->
-<script th:inline="javascript">
+        // =========================
+        // カレンダーに表示する年月
+        // =========================
 
-    /*
-     * HealthRecordの一覧から、
-     * 「記録が存在する日付」だけを取り出す。
-     */
-    const recordDates = [
-        /*[# th:each="record : ${recordList}"]*/
-        /*[[${record.recordDate}]]*/,
-        /*[/]*/
-    ];
-
-    // URL作成に使うペットID
-    const petId = /*[[${pet.id}]]*/ 0;
-
-    // 現在表示している日付
-    const selectedDate = new Date(
-        /*[[${selectedDate}]]*/ '2026-09-09'
-    );
+        let currentYear = selectedDate.getFullYear();
+        let currentMonth = selectedDate.getMonth();
 
 
-    // =========================
-    // カレンダーに表示する年月
-    // =========================
+        // =========================
+        // カレンダーを作る処理
+        // =========================
 
-    let currentYear = selectedDate.getFullYear();
-    let currentMonth = selectedDate.getMonth();
+        function createCalendar(year, month) {
 
+            const calendarBody =
+                document.getElementById("calendarBody");
 
-    // =========================
-    // カレンダーを作る処理
-    // =========================
+            calendarBody.innerHTML = "";
 
-    function createCalendar(year, month) {
-
-        // カレンダー本体を取得
-        const calendarBody =
-            document.getElementById("calendarBody");
-
-        // 前回表示した内容を削除
-        calendarBody.innerHTML = "";
-
-        // タイトルを表示
-        document.getElementById("calendarTitle").textContent =
-            year + "年 " + (month + 1) + "月";
+            document.getElementById("calendarTitle").textContent =
+                year + "年 " + (month + 1) + "月";
 
 
-        // その月の1日
-        const firstDay =
-            new Date(year, month, 1);
+            const firstDay =
+                new Date(year, month, 1);
 
-        // その月の最終日
-        const lastDay =
-            new Date(year, month + 1, 0);
+            const lastDay =
+                new Date(year, month + 1, 0);
 
-        // 1日の曜日
-        const startWeekDay =
-            firstDay.getDay();
+            const startWeekDay =
+                firstDay.getDay();
 
-        // 月の日数
-        const daysInMonth =
-            lastDay.getDate();
+            const daysInMonth =
+                lastDay.getDate();
 
 
-        let date = 1;
+            let date = 1;
 
 
-        // 最大6週間分作成する
-        for (let week = 0; week < 6; week++) {
+            for (let week = 0; week < 6; week++) {
 
-            const row =
-                document.createElement("tr");
-
-
-            // 日曜日から土曜日まで
-            for (let day = 0; day < 7; day++) {
-
-                const cell =
-                    document.createElement("td");
+                const row =
+                    document.createElement("tr");
 
 
-                // 1週目の空白部分
-                if (week === 0 &&
-                    day < startWeekDay) {
+                for (let day = 0; day < 7; day++) {
 
-                    cell.textContent = "";
-
-                } else if (date > daysInMonth) {
-
-                    cell.textContent = "";
-
-                } else {
-
-                    // 日付を表示
-                    cell.textContent = date;
+                    const cell =
+                        document.createElement("td");
 
 
-                    // YYYY-MM-DD形式へ変換
-                    const dateString =
-                        year + "-" +
-                        String(month + 1).padStart(2, "0") + "-" +
-                        String(date).padStart(2, "0");
+                    if (week === 0 &&
+                        day < startWeekDay) {
+
+                        cell.textContent = "";
+
+                    } else if (date > daysInMonth) {
+
+                        cell.textContent = "";
+
+                    } else {
+
+                        cell.textContent = date;
 
 
-                    // 健康記録が登録されている日か確認
-                    if (recordDates.includes(dateString)) {
+                        const dateString =
+                            year + "-" +
+                            String(month + 1).padStart(2, "0") + "-" +
+                            String(date).padStart(2, "0");
 
-                        // 記録があることが分かるように印を付ける
-                        cell.textContent = date + " ●";
 
-                        // クリックできるようにする
-                        cell.style.cursor = "pointer";
+                        if (recordDates.includes(dateString)) {
 
-                        // 日付をクリックしたら
-                        // その日の健康記録を表示する
-                        cell.addEventListener("click", function () {
+                            cell.classList.add("has-record");
 
-                            window.location.href =
-                                "/pets/" +
-                                petId +
-                                "/records?date=" +
-                                dateString;
-                        });
+                            cell.style.cursor = "pointer";
+
+                            cell.addEventListener("click", function () {
+
+                                window.location.href =
+                                    "/pets/" +
+                                    petId +
+                                    "/records?date=" +
+                                    dateString;
+                            });
+                        }
+
+                        date++;
                     }
 
-                    date++;
+                    row.appendChild(cell);
                 }
 
-                row.appendChild(cell);
-            }
-
-            calendarBody.appendChild(row);
+                calendarBody.appendChild(row);
 
 
-            // その月の日付を全部表示したら終了
-            if (date > daysInMonth) {
-                break;
+                if (date > daysInMonth) {
+                    break;
+                }
             }
         }
-    }
 
 
-    // =========================
-    // 前月ボタン
-    // =========================
+        // =========================
+        // 前月ボタン
+        // =========================
 
-    document.getElementById("prevMonth")
-        .addEventListener("click", function () {
+        document.getElementById("prevMonth")
+            .addEventListener("click", function () {
 
-            currentMonth--;
+                currentMonth--;
 
-            // 1月より前になった場合
-            if (currentMonth < 0) {
+                if (currentMonth < 0) {
 
-                currentMonth = 11;
-                currentYear--;
-            }
+                    currentMonth = 11;
+                    currentYear--;
+                }
 
-            createCalendar(
-                currentYear,
-                currentMonth
-            );
-        });
-
-
-    // =========================
-    // 次月ボタン
-    // =========================
-
-    document.getElementById("nextMonth")
-        .addEventListener("click", function () {
-
-            currentMonth++;
-
-            // 12月より後になった場合
-            if (currentMonth > 11) {
-
-                currentMonth = 0;
-                currentYear++;
-            }
-
-            createCalendar(
-                currentYear,
-                currentMonth
-            );
-        });
+                createCalendar(
+                    currentYear,
+                    currentMonth
+                );
+            });
 
 
-    // 最初のカレンダーを表示
-    createCalendar(
-        currentYear,
-        currentMonth
-    );
+        // =========================
+        // 次月ボタン
+        // =========================
 
-</script>
+        document.getElementById("nextMonth")
+            .addEventListener("click", function () {
+
+                currentMonth++;
+
+                if (currentMonth > 11) {
+
+                    currentMonth = 0;
+                    currentYear++;
+                }
+
+                createCalendar(
+                    currentYear,
+                    currentMonth
+                );
+            });
+
+
+        // 最初のカレンダーを表示
+        createCalendar(
+            currentYear,
+            currentMonth
+        );
+
+    </script>
 
 </body>
 

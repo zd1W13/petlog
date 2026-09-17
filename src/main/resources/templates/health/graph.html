@@ -1,93 +1,136 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8">
-<title>健康グラフ</title>
-<style>
-    .chart-container {
-        width: 700px;
-        height: 400px;
-    }
 
-    .axis-labels {
-        width: 700px;
-        display: flex;
-        justify-content: space-between;
-    }
-</style>
+<head>
+    <meta charset="UTF-8">
+    <title>健康グラフ</title>
+
+    <!-- CSSを読み込む -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-    <h1>健康グラフ</h1>
+    <div class="container">
 
-    <div class="axis-labels">
-        <span>体重(kg)</span>
-        <span>給餌量(g)</span>
+        <h1>🐾 健康グラフ</h1>
+
+        <p class="subtitle">
+            体重と食事量の変化を確認できます
+        </p>
+
+
+        <!-- グラフ -->
+        <section class="graph-card">
+
+            <h2>体重・食事量の推移</h2>
+
+            <!-- 左右の単位 -->
+            <div class="axis-labels">
+                <span>体重（kg）</span>
+                <span>給餌量（g）</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="healthGraphChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 戻るボタン -->
+        <div class="graph-actions">
+
+            <a class="btn-back" th:href="@{/pets/{petId}/records(petId=${petId})}">
+                健康記録一覧へ戻る
+            </a>
+
+        </div>
+
     </div>
 
-    <div class="chart-container">
-        <canvas id="healthGraphChart"></canvas>
-    </div>
 
-    <a th:href="@{/pets/{petId}/records(petId=${petId})}">
-        健康記録一覧へ戻る
-    </a>
-
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script th:inline="javascript">
-        const records = /*[[${records}]]*/ [];
 
-        const labels = records.map(record => record.recordDate);
-        const weights = records.map(record => record.weight);
-        const morningFood = records.map(record => record.morningFoodAmount);
-        const eveningFood = records.map(record => record.eveningFoodAmount);
+        const records = /*[[${records}]]*/[];
 
-        const ctx = document.getElementById('healthGraphChart');
+        const labels =
+            records.map(record => record.recordDate);
+
+        const weights =
+            records.map(record => record.weight);
+
+        const morningFood =
+            records.map(record =>
+                record.morningFoodAmount == null ? 0 : record.morningFoodAmount
+            );
+
+        const eveningFood =
+            records.map(record =>
+                record.eveningFoodAmount == null ? 0 : record.eveningFoodAmount
+            );
+
+
+        const ctx =
+            document.getElementById('healthGraphChart');
+
+
         new Chart(ctx, {
+
             type: 'line',
 
             data: {
+
                 labels: labels,
+
                 datasets: [
+
                     {
                         label: '体重(kg)',
-                        data: weights, 
+                        data: weights,
                         yAxisID: 'yWeight'
                     },
+
                     {
                         label: '朝の給餌量(g)',
-                        data: morningFood, 
+                        data: morningFood,
                         yAxisID: 'yFood'
                     },
+
                     {
                         label: '晩の給餌量(g)',
-                        data: eveningFood, 
+                        data: eveningFood,
                         yAxisID: 'yFood'
                     }
-            ]
+
+                ]
             },
 
             options: {
+
                 responsive: true,
                 maintainAspectRatio: false,
 
                 scales: {
+
                     yWeight: {
                         type: 'linear',
-                        position: 'left',
-                        
+                        position: 'left'
                     },
+
                     yFood: {
                         type: 'linear',
-                        position: 'right',
-                        
+                        position: 'right'
                     }
                 }
             }
-
         });
 
     </script>
+
 </body>
+
 </html>

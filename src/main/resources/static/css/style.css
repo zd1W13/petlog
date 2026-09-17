@@ -1,0 +1,509 @@
+@charset "UTF-8";
+
+/* =========================
+   画面全体
+   ========================= */
+
+body {
+    background-color: #f5faf6;
+    color: #493b38;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h1 {
+    color: #493b38;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #493b38;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #7d706c;
+    margin-bottom: 28px;
+}
+
+
+/* =========================
+   共通カード
+   ========================= */
+
+/* 白背景・角丸・影を共通化 */
+.pet-card,
+.form-card,
+.detail-card,
+.graph-card,
+.food-card,
+.no-food,
+.calculation-result {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pet-card {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.pet-card strong {
+    font-size: 18px;
+    color: #493b38;
+}
+
+.detail-card,
+.food-card {
+    padding: 22px 28px;
+    margin-bottom: 18px;
+}
+
+.detail-card h2,
+.food-card h2,
+.graph-card h2,
+.calculation-result h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee5e2;
+}
+
+.detail-card p,
+.food-card p {
+    margin: 12px 0;
+}
+
+
+/* =========================
+   共通ボタン
+   ========================= */
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-detail {
+    background-color: #5b8c6f;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #e6b566;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #d97a7a;
+    color: white;
+}
+
+.btn-add {
+    display: inline-block;
+    background-color: #f47f7f;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 5px;
+    box-shadow: 0 3px 8px rgba(244, 127, 127, 0.25);
+}
+
+.btn-add:hover {
+    background-color: #e96f6f;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+
+/* =========================
+   入力フォーム
+   ========================= */
+
+.form-card {
+    padding: 30px;
+    max-width: 550px;
+}
+
+.form-card > div {
+    margin-bottom: 18px;
+}
+
+.form-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #493b38;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ddd4d1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #493b38;
+    background-color: #fff;
+}
+
+.form-card textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-submit {
+    background-color: #f47f7f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-back {
+    background-color: #f3efed;
+    color: #493b38;
+    border-radius: 8px;
+    padding: 10px 22px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-submit:hover,
+.btn-back:hover {
+    opacity: 0.85;
+}
+
+
+/* =========================
+   ペット詳細画面
+   ========================= */
+
+.detail-nav,
+.food-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.detail-nav a {
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.detail-nav a:hover {
+    opacity: 0.85;
+}
+
+.detail-nav .nav-back {
+    background-color: #f3efed;
+    color: #493b38;
+}
+
+.detail-nav .nav-record {
+    background-color: #e98b9b;
+}
+
+.detail-nav .nav-graph {
+    background-color: #9b8ec4;
+}
+
+.detail-nav .nav-food {
+    background-color: #e6ad68;
+}
+
+
+/* =========================
+   健康記録画面
+   ========================= */
+
+.record-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.record-add,
+.record-back {
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.record-add {
+    background-color: #e98b9b;
+    color: white;
+}
+
+.record-back {
+    background-color: #f3efed;
+    color: #493b38;
+}
+
+.record-add:hover,
+.record-back:hover {
+    opacity: 0.85;
+}
+
+.record-actions,
+.food-actions,
+.graph-actions {
+    margin-top: 20px;
+}
+
+.no-record {
+    color: #887875;
+}
+
+
+/* =========================
+   カレンダー
+   ========================= */
+
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.calendar-nav button {
+    background-color: #f3efed;
+    color: #493b38;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calendar-nav button:hover {
+    opacity: 0.8;
+}
+
+#calendar {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#calendar th {
+    background-color: #f9e9ec;
+    padding: 10px;
+    color: #493b38;
+}
+
+#calendar td {
+    height: 55px;
+    border: 1px solid #eee5e2;
+    vertical-align: middle;
+}
+
+/* 健康記録が登録されている日 */
+#calendar td.has-record {
+    background-color: #fff0f2;
+    color: #d96f82;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#calendar td.has-record:hover {
+    background-color: #f9dce2;
+    text-decoration: underline;
+}
+
+
+/* =========================
+   健康記録登録・編集
+   ========================= */
+
+.health-form .form-group {
+    margin-bottom: 20px;
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.health-form .choice-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+.health-form input[type="radio"],
+.health-form input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.health-form .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+.error-message {
+    display: block;
+    margin-top: 6px;
+    color: #d85f6f;
+    font-size: 13px;
+}
+
+
+/* =========================
+   健康グラフ
+   ========================= */
+
+.graph-card {
+    padding: 25px 30px;
+}
+
+.axis-labels {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 5px 5px;
+    color: #6f628f;
+    font-weight: bold;
+}
+
+.chart-container {
+    width: 100%;
+    height: 400px;
+}
+
+
+/* =========================
+   フード管理
+   ========================= */
+
+.food-calc,
+.food-add,
+.food-back {
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.food-calc,
+.food-add {
+    color: white;
+}
+
+.food-calc {
+    background-color: #6f9f83;
+}
+
+.food-add {
+    background-color: #e6ad68;
+}
+
+.food-back {
+    background-color: #f3efed;
+    color: #493b38;
+}
+
+.food-calc:hover,
+.food-add:hover,
+.food-back:hover {
+    opacity: 0.85;
+}
+
+.no-food {
+    padding: 20px;
+    color: #887875;
+}
+
+.food-submit {
+    background-color: #e6ad68;
+}
+
+
+/* =========================
+   フード給餌量計算
+   ========================= */
+
+.calc-submit {
+    background-color: #6f9f83;
+}
+
+.calculation-result {
+    padding: 25px 30px;
+    margin-top: 20px;
+    max-width: 550px;
+}
+
+.calculation-result h2 {
+    color: #5f8d73;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1ece9;
+}
+
+.result-label {
+    color: #493b38;
+    font-weight: bold;
+}
+
+.result-item strong {
+    color: #5f8d73;
+    font-size: 20px;
+}
+
+.calculation-note {
+    margin-top: 20px;
+    color: #887875;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.calculation-error {
+    max-width: 550px;
+    box-sizing: border-box;
+    background-color: #fff0f2;
+    color: #c65f70;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-top: 20px;
+}
