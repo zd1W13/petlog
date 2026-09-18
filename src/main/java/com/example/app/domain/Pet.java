@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
@@ -34,6 +35,7 @@ public class Pet {
 	// 生年月日
 	// HTMLの日付形式（yyyy-MM-dd）をLocalDateとして受け取る
 	@NotNull(message = "生年月日を入力してください")
+	@PastOrPresent(message = "生年月日は本日以前の日付を入力してください")
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate birthDate;
 
