@@ -1,153 +1,327 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-    <meta charset="UTF-8">
     <title>ペット詳細</title>
 
-    <!-- CSSを読み込む -->
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+  </head>
 
-<body>
+  <body>
+    <div class="container pet-detail-container">
+      <!-- =========================
+             TOPへ戻る
+             ========================= -->
+      <a class="pet-detail-top-link" th:href="@{/}"> ← TOPへ戻る </a>
 
-    <div class="container">
+      <!-- =========================
+     プロフィール
+     ========================= -->
+      <section class="pet-profile-header modern-profile">
+        <!-- 左側：登録したプロフィール写真 -->
+        <div class="modern-profile-left">
+          <div class="pet-detail-photo">
+            <!-- プロフィール画像あり -->
+            <img
+              th:if="${pet.imagePath != null and !pet.imagePath.isEmpty()}"
+              th:src="${pet.imagePath}"
+              th:alt="${pet.name + 'のプロフィール画像'}"
+            />
 
-        <h1>🐾 ペット詳細</h1>
+            <!-- プロフィール画像なし -->
+            <div
+              class="pet-detail-default"
+              th:if="${pet.imagePath == null or pet.imagePath.isEmpty()}"
+            >
+              <img th:src="@{/images/ペット画像未登録.png}" alt="NO IMAGE" />
+            </div>
+          </div>
 
-        <!-- ペット名 -->
-        <p class="subtitle">
-            <span th:text="${pet.name}">ペット名</span>のプロフィール
-        </p>
+          <!-- ペット情報 -->
+          <div class="pet-profile-summary">
+            <div class="pet-profile-name">
+              <h1 th:text="${pet.name}">ペット名</h1>
+            </div>
 
+            <p class="modern-profile-sub">
+              <span th:text="${pet.breed}">品種</span>
+              <span class="modern-dot">・</span>
 
-        <!-- 画面上部のナビゲーション -->
-        <div class="detail-nav">
+              <span th:if="${pet.gender == 'MALE'}"> 男の子 </span>
 
-            <!-- 健康記録画面へ -->
-            <a class="nav-record" th:href="@{/pets/{id}/records(id=${pet.id})}">
-                健康記録一覧
+              <span th:if="${pet.gender == 'FEMALE'}"> 女の子 </span>
+
+              <span class="modern-dot">・</span>
+
+              <span th:text="${age}">0</span>歳
+            </p>
+
+            <p class="pet-profile-birthday">
+              🎂
+              <span th:text="${pet.birthDate}"> 2023-09-10 </span>
+              生まれ
+            </p>
+
+            <a
+              class="pet-profile-edit"
+              th:href="@{/pets/edit/{id}(id=${pet.id})}"
+            >
+              ペット情報を編集
             </a>
-
-            <!-- 健康グラフ画面へ -->
-            <a class="nav-graph" th:href="@{/pets/{petId}/health/graph(petId=${pet.id})}">
-                健康グラフ
-            </a>
-
-            <!-- フード管理画面へ -->
-            <a class="nav-food" th:href="@{/pets/{petId}/foods(petId=${pet.id})}">
-                フード管理
-            </a>
-
-            <!-- TOP画面へ戻る -->
-            <a class="nav-back" th:href="@{/}">
-                TOPへ戻る
-            </a>
-
+          </div>
         </div>
 
+        <!-- =========================
+         右側：種類別イラスト
+         ========================= -->
+        <div class="modern-profile-illustration">
+          <!-- 犬 -->
+          <img
+            th:if="${pet.species == '犬'}"
+            th:src="@{/images/詳細ページ犬.png}"
+            alt="犬"
+          />
 
+          <!-- 猫 -->
+          <img
+            th:if="${pet.species == '猫'}"
+            th:src="@{/images/詳細ページ猫.png}"
+            alt="猫"
+          />
+
+          <!-- その他 -->
+          <img
+            th:if="${pet.species == 'その他'}"
+            th:src="@{/images/詳細その他.png}"
+            alt="小動物"
+          />
+        </div>
+      </section>
+
+      <!-- =========================
+             機能メニュー
+             ========================= -->
+      <nav class="pet-dashboard-nav">
+        <a
+          class="dashboard-record"
+          th:href="@{/pets/{id}/records(id=${pet.id})}"
+        >
+          📝 健康記録
+        </a>
+
+        <a
+          class="dashboard-graph"
+          th:href="@{/pets/{petId}/health/graph(petId=${pet.id})}"
+        >
+          📊 健康グラフ
+        </a>
+
+        <a
+          class="dashboard-food"
+          th:href="@{/pets/{petId}/foods(petId=${pet.id})}"
+        >
+          🍚 フード管理
+        </a>
+      </nav>
+
+      <!-- =========================
+             基本情報・体格情報
+             ========================= -->
+      <div class="pet-info-grid">
         <!-- 基本情報 -->
-        <section class="detail-card">
+        <section class="pet-dashboard-card">
+          <h2>🐾 基本情報</h2>
 
-            <h2>基本情報</h2>
+          <div class="pet-info-row">
+            <span>名前</span>
+            <strong th:text="${pet.name}"> ペット名 </strong>
+          </div>
 
-            <p>
-                <strong>名前：</strong>
-                <span th:text="${pet.name}">ペット名</span>
-            </p>
+          <div class="pet-info-row">
+            <span>種類</span>
+            <strong th:text="${pet.species}"> 種類 </strong>
+          </div>
 
-            <p>
-                <strong>種類：</strong>
-                <span th:text="${pet.species}">種類</span>
-            </p>
+          <div class="pet-info-row">
+            <span>品種</span>
+            <strong th:text="${pet.breed}"> 品種 </strong>
+          </div>
 
-            <p>
-                <strong>品種：</strong>
-                <span th:text="${pet.breed}">品種</span>
-            </p>
+          <div class="pet-info-row">
+            <span>性別</span>
 
-            <p>
-                <strong>性別：</strong>
-                <span th:if="${pet.gender == 'MALE'}">男の子</span>
-                <span th:if="${pet.gender == 'FEMALE'}">女の子</span>
-            </p>
+            <strong>
+              <span th:if="${pet.gender == 'MALE'}"> 男の子 </span>
 
-            <p>
-                <strong>生年月日：</strong>
-                <span th:text="${pet.birthDate}">2023-09-10</span>
-            </p>
+              <span th:if="${pet.gender == 'FEMALE'}"> 女の子 </span>
+            </strong>
+          </div>
 
-            <p>
-                <strong>年齢：</strong>
-                <span th:text="${age}">0</span>歳
-            </p>
-
+          <div class="pet-info-row">
+            <span>生年月日</span>
+            <strong th:text="${pet.birthDate}"> 2023-09-10 </strong>
+          </div>
         </section>
-
 
         <!-- 体格情報 -->
-        <section class="detail-card">
+        <section class="pet-dashboard-card">
+          <h2>📏 体格情報</h2>
 
-            <h2>体格情報</h2>
+          <div class="pet-info-row">
+            <span>体高</span>
+            <strong> <span th:text="${pet.height}">0</span> cm </strong>
+          </div>
 
-            <p>
-                <strong>体高：</strong>
-                <span th:text="${pet.height}">0</span> cm
-            </p>
+          <div class="pet-info-row">
+            <span>首回り</span>
+            <strong> <span th:text="${pet.neckSize}">0</span> cm </strong>
+          </div>
 
-            <p>
-                <strong>首回り：</strong>
-                <span th:text="${pet.neckSize}">0</span> cm
-            </p>
+          <div class="pet-info-row">
+            <span>胴回り</span>
+            <strong> <span th:text="${pet.chestSize}">0</span> cm </strong>
+          </div>
 
-            <p>
-                <strong>胴回り：</strong>
-                <span th:text="${pet.chestSize}">0</span> cm
-            </p>
-
-            <p>
-                <strong>背丈：</strong>
-                <span th:text="${pet.bodyHeight}">0</span> cm
-            </p>
-
+          <div class="pet-info-row">
+            <span>背丈</span>
+            <strong> <span th:text="${pet.bodyHeight}">0</span> cm </strong>
+          </div>
         </section>
+      </div>
 
-
+      <!-- =========================
+             生活情報・メモ
+             ========================= -->
+      <div class="pet-info-grid">
         <!-- 生活情報 -->
-        <section class="detail-card">
+        <section class="pet-dashboard-card">
+          <h2>🌿 生活情報</h2>
 
-            <h2>生活情報</h2>
+          <div class="pet-info-row">
+            <span>避妊・去勢</span>
 
-            <p>
-                <strong>避妊・去勢：</strong>
-                <span th:if="${pet.neutered == true}">済み</span>
-                <span th:if="${pet.neutered == false}">未実施</span>
-            </p>
+            <strong>
+              <span th:if="${pet.neutered == true}"> 済み </span>
 
-            <p>
-                <strong>活動量：</strong>
-                <span th:if="${pet.activityLevel == 'LOW'}">少ない</span>
-                <span th:if="${pet.activityLevel == 'NORMAL'}">普通</span>
-                <span th:if="${pet.activityLevel == 'HIGH'}">多い</span>
-            </p>
+              <span th:if="${pet.neutered == false}"> 未実施 </span>
+            </strong>
+          </div>
 
+          <div class="pet-info-row">
+            <span>活動量</span>
+
+            <strong>
+              <span th:if="${pet.activityLevel == 'LOW'}"> 少ない </span>
+
+              <span th:if="${pet.activityLevel == 'NORMAL'}"> 普通 </span>
+
+              <span th:if="${pet.activityLevel == 'HIGH'}"> 多い </span>
+            </strong>
+          </div>
         </section>
-
 
         <!-- メモ -->
-        <section class="detail-card">
+        <section class="pet-dashboard-card">
+          <h2>📝 メモ</h2>
 
-            <h2>メモ</h2>
-
-            <p th:text="${pet.memo}">
-                メモ
-            </p>
-
+          <p class="pet-detail-memo" th:text="${pet.memo}">メモ</p>
         </section>
+      </div>
 
+      <!-- =========================
+             医療・ケア情報
+             ========================= -->
+      <section class="pet-care-card">
+        <div class="pet-care-title">
+          <div>
+            <h2>医療・ケア情報</h2>
+            <p>予防接種・お薬・通院の予定を確認できます</p>
+          </div>
+
+          <a
+            class="pet-care-manage-button"
+            th:href="@{/pets/{id}/care(id=${pet.id})}"
+          >
+            医療・ケア情報を管理
+          </a>
+        </div>
+
+        <div class="pet-care-grid">
+          <!-- 予防接種 -->
+          <div class="pet-care-item care-vaccine">
+            <div class="pet-care-icon">💉</div>
+
+            <h3>予防接種</h3>
+
+            <!-- 次回予定がある場合 -->
+            <div th:if="${!#lists.isEmpty(nextVaccines)}">
+              <div th:each="vaccine : ${nextVaccines}">
+                <p th:text="${vaccine.title}"></p>
+
+                <p>
+                  次回予定：
+                  <span th:text="${vaccine.nextDate}"></span>
+                </p>
+              </div>
+            </div>
+
+            <!-- 次回予定がない場合 -->
+            <p class="pet-care-empty" th:if="${#lists.isEmpty(nextVaccines)}">
+              次回予定はありません
+            </p>
+          </div>
+
+          <!-- お薬 -->
+          <div class="pet-care-item care-medicine">
+            <div class="pet-care-icon">💊</div>
+
+            <h3>お薬</h3>
+
+            <!-- 次回予定がある場合 -->
+            <div th:if="${!#lists.isEmpty(nextMedicines)}">
+              <div th:each="medicine : ${nextMedicines}">
+                <p th:text="${medicine.title}"></p>
+
+                <p>
+                  次回予定：
+                  <span th:text="${medicine.nextDate}"></span>
+                </p>
+              </div>
+            </div>
+
+            <!-- 次回予定がない場合 -->
+            <p class="pet-care-empty" th:if="${#lists.isEmpty(nextMedicines)}">
+              次回予定はありません
+            </p>
+          </div>
+
+          <!-- 通院 -->
+          <div class="pet-care-item care-hospital">
+            <div class="pet-care-icon">🏥</div>
+
+            <h3>通院</h3>
+
+            <!-- 次回予定がある場合 -->
+            <div th:if="${!#lists.isEmpty(nextHospitals)}">
+              <div th:each="hospital : ${nextHospitals}">
+                <p th:text="${hospital.title}"></p>
+
+                <p>
+                  次回予定：
+                  <span th:text="${hospital.nextDate}"></span>
+                </p>
+              </div>
+            </div>
+
+            <!-- 次回予定がない場合 -->
+            <p class="pet-care-empty" th:if="${#lists.isEmpty(nextHospitals)}">
+              次回予定はありません
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
-
-</body>
-
+  </body>
 </html>

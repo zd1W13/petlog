@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.app.mapper.CareMapper">
+
+	<!-- 指定したペットの医療・ケア記録をすべて取得する -->
+	<select id="selectByPetId" parameterType="java.lang.Integer"
+		resultType="com.example.app.domain.Care">
+
+		SELECT
+		id,
+		pet_id AS petId,
+		care_type AS careType,
+		title,
+		care_date AS careDate,
+		next_date AS nextDate,
+		hospital_name AS hospitalName,
+		dosage,
+		cost,
+		memo
+		FROM pet_care_records
+		WHERE pet_id = #{petId}
+		ORDER BY COALESCE(care_date, next_date) DESC, id DESC
+
+	</select>
+
+
+	<!-- IDを指定して医療・ケア記録を1件取得する -->
+	<select id="selectById" parameterType="java.lang.Integer"
+		resultType="com.example.app.domain.Care">
+
+		SELECT
+		id,
+		pet_id AS petId,
+		care_type AS careType,
+		title,
+		care_date AS careDate,
+		next_date AS nextDate,
+		hospital_name AS hospitalName,
+		dosage,
+		cost,
+		memo
+		FROM pet_care_records
+		WHERE id = #{id}
+
+	</select>
+
+
+	<!-- 医療・ケア記録を登録する -->
+	<insert id="insert" parameterType="com.example.app.domain.Care"
+		useGeneratedKeys="true" keyProperty="id">
+
+		INSERT INTO pet_care_records (
+		pet_id,
+		care_type,
+		title,
+		care_date,
+		next_date,
+		hospital_name,
+		dosage,
+		cost,
+		memo
+		)
+		VALUES (
+		#{petId},
+		#{careType},
+		#{title},
+		#{careDate},
+		#{nextDate},
+		#{hospitalName},
+		#{dosage},
+		#{cost},
+		#{memo}
+		)
+
+	</insert>
+
+
+	<!-- 医療・ケア記録を更新する -->
+	<update id="update" parameterType="com.example.app.domain.Care">
+
+		UPDATE pet_care_records
+		SET
+		care_type = #{careType},
+		title = #{title},
+		care_date = #{careDate},
+		next_date = #{nextDate},
+		hospital_name = #{hospitalName},
+		dosage = #{dosage},
+		cost = #{cost},
+		memo = #{memo}
+		WHERE id = #{id}
+
+	</update>
+
+
+	<!-- 医療・ケア記録を削除する -->
+	<delete id="delete" parameterType="java.lang.Integer">
+
+		DELETE FROM pet_care_records
+		WHERE id = #{id}
+
+	</delete>
+
+
+	<!-- 指定した種類の一番近い次回予定を取得する -->
+	<select id="selectNextSchedule"
+		resultType="com.example.app.domain.Care">
+
+		SELECT
+		id,
+		pet_id AS petId,
+		care_type AS careType,
+		title,
+		care_date AS careDate,
+		next_date AS nextDate,
+		hospital_name AS hospitalName,
+		dosage,
+		cost,
+		memo
+		FROM pet_care_records
+		WHERE pet_id = #{petId}
+		AND care_type = #{careType}
+		AND next_date >= CURRENT_DATE()
+		ORDER BY next_date ASC, id ASC
+		LIMIT 1
+
+	</select>
+	<!-- 指定したペット・種類の今後の予定をすべて取得する -->
+	<select id="selectUpcomingSchedules"
+		resultType="com.example.app.domain.Care">
+
+		SELECT
+		id,
+		pet_id AS petId,
+		care_type AS careType,
+		title,
+		care_date AS careDate,
+		next_date AS nextDate,
+		hospital_name AS hospitalName,
+		dosage,
+		cost,
+		memo
+		FROM pet_care_records
+		WHERE pet_id = #{petId}
+		AND care_type = #{careType}
+		AND next_date >= CURRENT_DATE()
+		ORDER BY next_date ASC, id ASC
+
+	</select>
+</mapper>

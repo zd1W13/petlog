@@ -3,130 +3,201 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>ペット健康管理システム</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- CSSを読み込む -->
+    <title>PetLog</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-    <!-- 画面全体 -->
-    <div class="container">
+    <div class="container top-container">
 
-        <!-- タイトル -->
-        <h1>🐾 ペット健康管理システム</h1>
+        <!-- =========================
+             PetLog バナー
+             ========================= -->
+        <section class="top-banner">
 
-        <p class="subtitle">
-            大切なペットの毎日を記録
-        </p>
+            <img th:src="@{/images/petlog-banner.png}" alt="PetLog" class="top-banner-image">
 
-        <h2>登録ペット一覧</h2>
-
-
-        <!-- ペットが1件も登録されていない場合 -->
-        <p th:if="${#lists.isEmpty(petList)}">
-            登録されているペットはいません。
-        </p>
+        </section>
 
 
-        <!-- 登録されているペットを1匹ずつ表示する -->
-        <div class="pet-card" th:each="pet : ${petList}">
+        <!-- =========================
+             登録ペット一覧
+             ========================= -->
+        <section class="top-pets">
 
-            <!-- ペット名 -->
-            <p class="pet-name">
-                <strong th:text="${pet.name}">ペット名</strong>
-                <span class="paw">🐾</span>
-            </p>
+            <div class="top-section-title">
 
+                <div>
+                    <h2>登録ペット一覧</h2>
+                </div>
 
-            <!-- 品種 -->
-            <p>
-                <!-- 犬の場合 -->
-                <span th:if="${pet.species == '犬'}">
-                    🐕 犬種：
-                </span>
+                <a class="top-add-button" th:href="@{/pets/add}">
+                    ＋ 新しくペットを登録
+                </a>
 
-                <!-- 猫の場合 -->
-                <span th:if="${pet.species == '猫'}">
-                    🐈 猫種：
-                </span>
-
-                <!-- その他の場合 -->
-                <span th:if="${pet.species == 'その他'}">
-                    🐾 品種：
-                </span>
-
-                <span th:text="${pet.breed}">
-                    品種
-                </span>
-            </p>
+            </div>
 
 
-            <!-- 性別 -->
-            <p>
-                👤 性別：
-
-                <span th:if="${pet.gender == 'MALE'}">
-                    男の子
-                </span>
-
-                <span th:if="${pet.gender == 'FEMALE'}">
-                    女の子
-                </span>
-            </p>
+            <!-- =========================
+                 ペットが登録されていない場合
+                 ========================= -->
+            <div class="top-empty" th:if="${#lists.isEmpty(petList)}">
 
 
-            <!-- 生年月日 -->
-            <p>
-                📅 生年月日：
-                <span th:text="${pet.birthDate}">
-                    2023-09-10
-                </span>
-            </p>
+
+                <p>
+                    まだペットが登録されていません。
+                </p>
+
+                <a class="top-add-button" th:href="@{/pets/add}">
+                    ＋ ペットを登録
+                </a>
+
+            </div>
 
 
-            <!-- ペット詳細画面へ -->
-            <a class="btn btn-detail"
-               th:href="@{/pets/{id}(id=${pet.id})}">
-                詳細
-            </a>
+            <!-- =========================
+                 ペットが登録されている場合
+                 ========================= -->
+            <div class="top-pet-grid" th:unless="${#lists.isEmpty(petList)}">
+
+                <!-- ペットを1匹ずつ表示 -->
+                <article class="top-pet-card" th:each="pet : ${petList}">
+
+                    <!-- =========================
+                         ペットプロフィール画像
+                         ========================= -->
+                    <div class="top-pet-photo">
+
+                        <!-- プロフィール画像あり -->
+                        <img th:if="${pet.imagePath != null and !pet.imagePath.isEmpty()}" th:src="${pet.imagePath}"
+                            th:alt="${pet.name + 'のプロフィール画像'}" class="top-pet-image">
+
+                        <!-- プロフィール画像なし -->
+                        <img th:if="${pet.imagePath == null or pet.imagePath.isEmpty()}"
+                            th:src="@{/images/ペット画像未登録.png}" alt="NO IMAGE" class="top-pet-image top-pet-no-image">
+
+                    </div>
 
 
-            <!-- ペット編集画面へ -->
-            <a class="btn btn-edit"
-               th:href="@{/pets/edit/{id}(id=${pet.id})}">
-                編集
-            </a>
+                    <!-- =========================
+                         ペット情報
+                         ========================= -->
+                    <div class="top-pet-info">
+
+                        <!-- ペット名 -->
+                        <div class="top-pet-name">
+
+                            <h3 th:text="${pet.name}">
+                                ペット名
+                            </h3>
 
 
-            <!-- 削除ボタン -->
-            <form th:action="@{/pets/delete/{id}(id=${pet.id})}"
-                  method="post"
-                  style="display:inline;"
-                  onsubmit="return confirm('このペットを削除しますか？');">
 
-                <button class="btn btn-delete" type="submit">
-                    削除
-                </button>
-
-            </form>
-
-        </div>
+                        </div>
 
 
-        <!-- ペット登録画面へ -->
-        <a class="btn-add" th:href="@{/pets/add}">
-            ＋ ペットを登録
-        </a>
+                        <!-- 品種 -->
+                        <p>
+
+                            <span class="top-pet-label" th:if="${pet.species == '犬'}">
+                                犬種
+                            </span>
+
+                            <span class="top-pet-label" th:if="${pet.species == '猫'}">
+                                猫種
+                            </span>
+
+                            <span class="top-pet-label" th:if="${pet.species == 'その他'}">
+                                品種
+                            </span>
+
+                            <span th:text="${pet.breed}">
+                                品種
+                            </span>
+
+                        </p>
 
 
-        <!-- 削除が完了した場合だけPOPUPを表示する -->
+                        <!-- 性別 -->
+                        <p>
+
+                            <span class="top-pet-label">
+                                性別
+                            </span>
+
+                            <span th:if="${pet.gender == 'MALE'}">
+                                男の子
+                            </span>
+
+                            <span th:if="${pet.gender == 'FEMALE'}">
+                                女の子
+                            </span>
+
+                        </p>
+
+
+                        <!-- 誕生日 -->
+                        <p>
+
+                            <span class="top-pet-label">
+                                誕生日
+                            </span>
+
+                            <span th:text="${pet.birthDate}">
+                                2023-09-10
+                            </span>
+
+                        </p>
+
+
+                        <!-- =========================
+                             詳細・編集・削除
+                             ========================= -->
+                        <div class="top-pet-actions">
+
+                            <!-- 詳細 -->
+                            <a class="top-action-button top-detail-button" th:href="@{/pets/{id}(id=${pet.id})}">
+                                詳細
+                            </a>
+
+
+                            <!-- 編集 -->
+                            <a class="top-action-button top-edit-button" th:href="@{/pets/edit/{id}(id=${pet.id})}">
+                                編集
+                            </a>
+
+
+                            <!-- 削除 -->
+                            <form th:action="@{/pets/delete/{id}(id=${pet.id})}" method="post"
+                                onsubmit="return confirm('このペットを削除しますか？');">
+
+                                <button class="top-action-button top-delete-button" type="submit">
+                                    削除
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             削除完了POPUP
+             ========================= -->
         <script th:if="${param.deleted}">
-
-            // 削除完了POPUPを表示する
             alert('ペットを削除しました。');
-
         </script>
 
     </div>

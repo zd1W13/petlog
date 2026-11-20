@@ -5,505 +5,2286 @@
    ========================= */
 
 body {
-    background-color: #f5faf6;
-    color: #493b38;
+	background-color: #f5faf6;
+
+	color: #493b38;
 }
 
 .container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 30px 20px;
+	max-width: 800px;
+
+	margin: 0 auto;
+
+	padding: 30px 20px;
 }
 
 h1 {
-    color: #493b38;
-    margin-bottom: 8px;
+	color: #493b38;
+
+	margin-bottom: 8px;
 }
 
 h2 {
-    color: #493b38;
-    margin-bottom: 18px;
+	color: #493b38;
+
+	margin-bottom: 18px;
 }
 
 .subtitle {
-    color: #7d706c;
-    margin-bottom: 28px;
-}
+	color: #7d706c;
 
+	margin-bottom: 28px;
+}
 
 /* =========================
    共通カード
    ========================= */
 
 /* 白背景・角丸・影を共通化 */
+
 .pet-card,
+
 .form-card,
+
 .detail-card,
+
 .graph-card,
+
 .food-card,
+
 .no-food,
+
 .calculation-result {
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	background-color: white;
+
+	border-radius: 12px;
+
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .pet-card {
-    padding: 20px;
-    margin-bottom: 20px;
+	padding: 20px;
+
+	margin-bottom: 20px;
 }
 
 .pet-card strong {
-    font-size: 18px;
-    color: #493b38;
+	font-size: 18px;
+
+	color: #493b38;
 }
 
 .detail-card,
+
 .food-card {
-    padding: 22px 28px;
-    margin-bottom: 18px;
+	padding: 22px 28px;
+
+	margin-bottom: 18px;
 }
 
 .detail-card h2,
+
 .food-card h2,
+
 .graph-card h2,
+
 .calculation-result h2 {
-    margin-top: 0;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #eee5e2;
+	margin-top: 0;
+
+	padding-bottom: 10px;
+
+	border-bottom: 1px solid #eee5e2;
 }
 
 .detail-card p,
-.food-card p {
-    margin: 12px 0;
-}
 
+.food-card p {
+	margin: 12px 0;
+}
 
 /* =========================
    共通ボタン
    ========================= */
 
 .btn {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
+	display: inline-block;
+
+	padding: 8px 16px;
+
+	border-radius: 8px;
+
+	text-decoration: none;
+
+	border: none;
+
+	cursor: pointer;
+
+	font-size: 14px;
 }
 
 .btn-detail {
-    background-color: #5b8c6f;
-    color: white;
+	background-color: #5b8c6f;
+
+	color: white;
 }
 
 .btn-edit {
-    background-color: #e6b566;
-    color: white;
+	background-color: #e6b566;
+
+	color: white;
 }
 
 .btn-delete {
-    background-color: #d97a7a;
-    color: white;
+	background-color: #d97a7a;
+
+	color: white;
 }
 
 .btn-add {
-    display: inline-block;
-    background-color: #f47f7f;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 5px;
-    box-shadow: 0 3px 8px rgba(244, 127, 127, 0.25);
+	display: inline-block;
+
+	background-color: #f47f7f;
+
+	color: white;
+
+	padding: 12px 20px;
+
+	border-radius: 10px;
+
+	text-decoration: none;
+
+	font-weight: bold;
+
+	margin-top: 5px;
+
+	box-shadow: 0 3px 8px rgba(244, 127, 127, 0.25);
 }
 
 .btn-add:hover {
-    background-color: #e96f6f;
+	background-color: #e96f6f;
 }
 
 .btn:hover {
-    opacity: 0.85;
+	opacity: 0.85;
 }
-
 
 /* =========================
    入力フォーム
    ========================= */
 
 .form-card {
-    padding: 30px;
-    max-width: 550px;
+	padding: 30px;
+
+	max-width: 550px;
 }
 
-.form-card > div {
-    margin-bottom: 18px;
+.form-card>div {
+	margin-bottom: 18px;
 }
 
 .form-card label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 6px;
-    color: #493b38;
+	display: block;
+
+	font-weight: bold;
+
+	margin-bottom: 6px;
+
+	color: #493b38;
 }
 
 .form-card input,
+
 .form-card select,
+
 .form-card textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    border: 1px solid #ddd4d1;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #493b38;
-    background-color: #fff;
+	width: 100%;
+
+	box-sizing: border-box;
+
+	padding: 10px 12px;
+
+	border: 1px solid #ddd4d1;
+
+	border-radius: 8px;
+
+	font-size: 14px;
+
+	color: #493b38;
+
+	background-color: #fff;
 }
 
 .form-card textarea {
-    min-height: 90px;
-    resize: vertical;
+	min-height: 90px;
+
+	resize: vertical;
 }
 
 .form-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 25px;
+	display: flex;
+
+	gap: 10px;
+
+	margin-top: 25px;
 }
 
 .btn-submit {
-    background-color: #f47f7f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 22px;
-    font-weight: bold;
-    cursor: pointer;
+	background-color: #f47f7f;
+
+	color: white;
+
+	border: none;
+
+	border-radius: 8px;
+
+	padding: 10px 22px;
+
+	font-weight: bold;
+
+	cursor: pointer;
 }
 
 .btn-back {
-    background-color: #f3efed;
-    color: #493b38;
-    border-radius: 8px;
-    padding: 10px 22px;
-    text-decoration: none;
-    font-weight: bold;
+	background-color: #f3efed;
+
+	color: #493b38;
+
+	border-radius: 8px;
+
+	padding: 10px 22px;
+
+	text-decoration: none;
+
+	font-weight: bold;
 }
 
 .btn-submit:hover,
-.btn-back:hover {
-    opacity: 0.85;
-}
 
+.btn-back:hover {
+	opacity: 0.85;
+}
 
 /* =========================
    ペット詳細画面
    ========================= */
 
 .detail-nav,
+
 .food-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 25px;
+	display: flex;
+
+	flex-wrap: wrap;
+
+	gap: 10px;
+
+	margin-bottom: 25px;
 }
 
 .detail-nav a {
-    color: white;
-    padding: 10px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
+	color: white;
+
+	padding: 10px 16px;
+
+	border-radius: 8px;
+
+	text-decoration: none;
+
+	font-weight: bold;
 }
 
 .detail-nav a:hover {
-    opacity: 0.85;
+	opacity: 0.85;
 }
 
 .detail-nav .nav-back {
-    background-color: #f3efed;
-    color: #493b38;
+	background-color: #f3efed;
+
+	color: #493b38;
 }
 
 .detail-nav .nav-record {
-    background-color: #e98b9b;
+	background-color: #e98b9b;
 }
 
 .detail-nav .nav-graph {
-    background-color: #9b8ec4;
+	background-color: #9b8ec4;
 }
 
 .detail-nav .nav-food {
-    background-color: #e6ad68;
+	background-color: #e6ad68;
 }
-
 
 /* =========================
    健康記録画面
    ========================= */
 
 .record-nav {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
+	display: flex;
+
+	gap: 10px;
+
+	margin-bottom: 25px;
 }
 
 .record-add,
+
 .record-back {
-    padding: 10px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
+	padding: 10px 16px;
+
+	border-radius: 8px;
+
+	text-decoration: none;
+
+	font-weight: bold;
 }
 
 .record-add {
-    background-color: #e98b9b;
-    color: white;
+	background-color: #e98b9b;
+
+	color: white;
 }
 
 .record-back {
-    background-color: #f3efed;
-    color: #493b38;
+	background-color: #f3efed;
+
+	color: #493b38;
 }
 
 .record-add:hover,
+
 .record-back:hover {
-    opacity: 0.85;
+	opacity: 0.85;
 }
 
 .record-actions,
+
 .food-actions,
+
 .graph-actions {
-    margin-top: 20px;
+	margin-top: 20px;
 }
 
 .no-record {
-    color: #887875;
+	color: #887875;
 }
-
 
 /* =========================
    カレンダー
    ========================= */
 
 .calendar-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 20px 0;
+	display: flex;
+
+	justify-content: space-between;
+
+	align-items: center;
+
+	margin: 20px 0;
 }
 
 .calendar-nav button {
-    background-color: #f3efed;
-    color: #493b38;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font-weight: bold;
+	background-color: #f3efed;
+
+	color: #493b38;
+
+	border: none;
+
+	border-radius: 8px;
+
+	padding: 8px 14px;
+
+	cursor: pointer;
+
+	font-weight: bold;
 }
 
 .calendar-nav button:hover {
-    opacity: 0.8;
+	opacity: 0.8;
 }
 
 #calendar {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
+	width: 100%;
+
+	border-collapse: collapse;
+
+	text-align: center;
 }
 
 #calendar th {
-    background-color: #f9e9ec;
-    padding: 10px;
-    color: #493b38;
+	background-color: #f9e9ec;
+
+	padding: 10px;
+
+	color: #493b38;
 }
 
 #calendar td {
-    height: 55px;
-    border: 1px solid #eee5e2;
-    vertical-align: middle;
+	height: 55px;
+
+	border: 1px solid #eee5e2;
+
+	vertical-align: middle;
 }
 
 /* 健康記録が登録されている日 */
+
 #calendar td.has-record {
-    background-color: #fff0f2;
-    color: #d96f82;
-    font-weight: bold;
-    cursor: pointer;
+	background-color: #fff0f2;
+
+	color: #d96f82;
+
+	font-weight: bold;
+
+	cursor: pointer;
 }
 
 #calendar td.has-record:hover {
-    background-color: #f9dce2;
-    text-decoration: underline;
-}
+	background-color: #f9dce2;
 
+	text-decoration: underline;
+}
 
 /* =========================
    健康記録登録・編集
    ========================= */
 
 .health-form .form-group {
-    margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 
 .choice-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 8px;
+	display: flex;
+
+	flex-wrap: wrap;
+
+	gap: 18px;
+
+	margin-top: 8px;
 }
 
 .health-form .choice-group label {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: normal;
-    margin-bottom: 0;
+	display: flex;
+
+	align-items: center;
+
+	gap: 5px;
+
+	font-weight: normal;
+
+	margin-bottom: 0;
 }
 
 .health-form input[type="radio"],
+
 .health-form input[type="checkbox"] {
-    width: auto;
-    margin: 0;
+	width: auto;
+
+	margin: 0;
 }
 
 .health-form .checkbox-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 10px;
-    font-weight: normal;
+	display: flex;
+
+	align-items: center;
+
+	gap: 6px;
+
+	margin-top: 10px;
+
+	font-weight: normal;
 }
 
 .error-message {
-    display: block;
-    margin-top: 6px;
-    color: #d85f6f;
-    font-size: 13px;
-}
+	display: block;
 
+	margin-top: 6px;
+
+	color: #d85f6f;
+
+	font-size: 13px;
+}
 
 /* =========================
    健康グラフ
    ========================= */
 
 .graph-card {
-    padding: 25px 30px;
+	padding: 25px 30px;
 }
 
 .axis-labels {
-    display: flex;
-    justify-content: space-between;
-    margin: 20px 5px 5px;
-    color: #6f628f;
-    font-weight: bold;
+	display: flex;
+
+	justify-content: space-between;
+
+	margin: 20px 5px 5px;
+
+	color: #6f628f;
+
+	font-weight: bold;
 }
 
 .chart-container {
-    width: 100%;
-    height: 400px;
-}
+	width: 100%;
 
+	height: 400px;
+}
 
 /* =========================
    フード管理
    ========================= */
 
 .food-calc,
+
 .food-add,
+
 .food-back {
-    padding: 10px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
+	padding: 10px 16px;
+
+	border-radius: 8px;
+
+	text-decoration: none;
+
+	font-weight: bold;
 }
 
 .food-calc,
+
 .food-add {
-    color: white;
+	color: white;
 }
 
 .food-calc {
-    background-color: #6f9f83;
+	background-color: #6f9f83;
 }
 
 .food-add {
-    background-color: #e6ad68;
+	background-color: #e6ad68;
 }
 
 .food-back {
-    background-color: #f3efed;
-    color: #493b38;
+	background-color: #f3efed;
+
+	color: #493b38;
 }
 
 .food-calc:hover,
+
 .food-add:hover,
+
 .food-back:hover {
-    opacity: 0.85;
+	opacity: 0.85;
 }
 
 .no-food {
-    padding: 20px;
-    color: #887875;
+	padding: 20px;
+
+	color: #887875;
 }
 
 .food-submit {
-    background-color: #e6ad68;
+	background-color: #e6ad68;
 }
-
 
 /* =========================
    フード給餌量計算
    ========================= */
 
 .calc-submit {
-    background-color: #6f9f83;
+	background-color: #6f9f83;
 }
 
 .calculation-result {
-    padding: 25px 30px;
-    margin-top: 20px;
-    max-width: 550px;
+	padding: 25px 30px;
+
+	margin-top: 20px;
+
+	max-width: 550px;
 }
 
 .calculation-result h2 {
-    color: #5f8d73;
+	color: #5f8d73;
 }
 
 .result-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 0;
-    border-bottom: 1px solid #f1ece9;
+	display: flex;
+
+	justify-content: space-between;
+
+	align-items: center;
+
+	padding: 14px 0;
+
+	border-bottom: 1px solid #f1ece9;
 }
 
 .result-label {
-    color: #493b38;
-    font-weight: bold;
+	color: #493b38;
+
+	font-weight: bold;
 }
 
 .result-item strong {
-    color: #5f8d73;
-    font-size: 20px;
+	color: #5f8d73;
+
+	font-size: 20px;
 }
 
 .calculation-note {
-    margin-top: 20px;
-    color: #887875;
-    font-size: 13px;
-    line-height: 1.7;
+	margin-top: 20px;
+
+	color: #887875;
+
+	font-size: 13px;
+
+	line-height: 1.7;
 }
 
 .calculation-error {
-    max-width: 550px;
-    box-sizing: border-box;
-    background-color: #fff0f2;
-    color: #c65f70;
-    border-radius: 8px;
-    padding: 15px 20px;
-    margin-top: 20px;
+	max-width: 550px;
+
+	box-sizing: border-box;
+
+	background-color: #fff0f2;
+
+	color: #c65f70;
+
+	border-radius: 8px;
+
+	padding: 15px 20px;
+
+	margin-top: 20px;
+}
+
+/* ==================================================
+
+   TOP画面 v2
+
+   ================================================== */
+
+.top-container {
+	max-width: 1000px;
+
+	padding-top: 25px;
+
+	padding-bottom: 60px;
+}
+
+/* =========================
+   TOPヘッダー
+   ========================= */
+
+.top-header {
+	margin-bottom: 22px;
+}
+
+.top-title-area {
+	display: flex;
+
+	align-items: center;
+
+	gap: 14px;
+}
+
+.top-logo {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 52px;
+
+	height: 52px;
+
+	background-color: #fff0f2;
+
+	border-radius: 50%;
+
+	font-size: 25px;
+}
+
+.top-title-area h1 {
+	margin: 0;
+
+	font-size: 26px;
+}
+
+.top-title-area p {
+	margin: 5px 0 0;
+
+	color: #8b7c78;
+
+	font-size: 14px;
+}
+
+/* =========================
+   メイン画像
+   ========================= */
+
+.top-hero {
+	margin-bottom: 40px;
+}
+
+.top-hero-image {
+	position: relative;
+
+	width: 100%;
+
+	height: 310px;
+
+	overflow: hidden;
+
+	background: linear-gradient(135deg,
+
+			#f9e7e5,
+
+			#f8eee4);
+
+	border-radius: 22px;
+
+	box-shadow: 0 5px 18px rgba(90, 70, 65, 0.10);
+}
+
+/* 今だけ使用する仮画像部分 */
+
+.top-hero-placeholder {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 100%;
+
+	height: 100%;
+
+	font-size: 130px;
+
+	background:
+
+		radial-gradient(circle at center,
+
+			#fff8f4 0%,
+
+			#f7e5e2 65%,
+
+			#efd9d6 100%);
+}
+
+/* TOP画像変更ボタン */
+
+.top-image-button {
+	position: absolute;
+
+	right: 18px;
+
+	bottom: 18px;
+
+	padding: 10px 16px;
+
+	border: none;
+
+	border-radius: 10px;
+
+	background-color: rgba(255, 255, 255, 0.92);
+
+	color: #665653;
+
+	font-weight: bold;
+
+	cursor: pointer;
+
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.top-image-button:hover {
+	background-color: white;
+}
+
+/* メイン画像下メッセージ */
+
+.top-hero-message {
+	display: flex;
+
+	justify-content: center;
+
+	align-items: center;
+
+	gap: 12px;
+
+	margin-top: 15px;
+
+	color: #a86565;
+
+	font-size: 18px;
+}
+
+/* =========================
+   登録ペットタイトル
+   ========================= */
+
+.top-section-title {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	gap: 20px;
+
+	margin-bottom: 22px;
+}
+
+.top-section-title h2 {
+	margin: 0 0 5px;
+
+	font-size: 22px;
+}
+
+.top-section-title p {
+	margin: 0;
+
+	color: #94837f;
+
+	font-size: 13px;
+}
+
+/* =========================
+   ペット登録ボタン
+   ========================= */
+
+.top-add-button {
+	display: inline-block;
+
+	padding: 11px 18px;
+
+	background-color: #ee8f91;
+
+	color: white;
+
+	border-radius: 11px;
+
+	text-decoration: none;
+
+	font-weight: bold;
+
+	font-size: 14px;
+
+	box-shadow: 0 3px 8px rgba(238, 143, 145, 0.25);
+
+	transition: 0.2s;
+}
+
+.top-add-button:hover {
+	transform: translateY(-1px);
+
+	background-color: #e67f82;
+}
+
+/* =========================
+   ペット一覧
+   ========================= */
+
+.top-pet-grid {
+	display: grid;
+
+	grid-template-columns:
+
+		repeat(3, minmax(0, 1fr));
+
+	gap: 18px;
+}
+
+/* ペットカード */
+
+.top-pet-card {
+	overflow: hidden;
+
+	background-color: white;
+
+	border-radius: 18px;
+
+	box-shadow:
+
+		0 4px 15px rgba(80, 65, 60, 0.08);
+
+	border: 1px solid #f3e9e6;
+
+	transition:
+
+		transform 0.2s,
+
+		box-shadow 0.2s;
+}
+
+.top-pet-card:hover {
+	transform: translateY(-3px);
+
+	box-shadow:
+
+		0 8px 22px rgba(80, 65, 60, 0.12);
+}
+
+/* =========================
+   ペット画像
+   ========================= */
+
+.top-pet-photo {
+	position: relative;
+
+	width: 100%;
+
+	height: 180px;
+
+	overflow: hidden;
+
+	background:
+
+		linear-gradient(135deg,
+
+			#fff6f3,
+
+			#f4e7df);
+}
+
+/* =========================
+   ペットプロフィール画像
+   ========================= */
+
+/* 登録されている写真 */
+
+.top-pet-image {
+	display: block;
+
+	width: 100%;
+
+	height: 100%;
+
+	object-fit: cover;
+
+	object-position: center;
+}
+
+/* 画像未登録時のNO IMAGE画像 */
+
+.top-pet-no-image {
+	object-fit: contain;
+
+	padding: 12px;
+
+	box-sizing: border-box;
+
+	background-color: #f7f1ed;
+}
+
+/* =========================
+   ペット情報
+   ========================= */
+
+.top-pet-info {
+	padding: 18px;
+}
+
+.top-pet-name {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	margin-bottom: 14px;
+}
+
+.top-pet-name h3 {
+	margin: 0;
+
+	color: #493b38;
+
+	font-size: 20px;
+}
+
+.top-pet-name span {
+	opacity: 0.55;
+}
+
+.top-pet-info p {
+	margin: 8px 0;
+
+	color: #756662;
+
+	font-size: 14px;
+}
+
+/* 「犬種」「性別」など */
+
+.top-pet-label {
+	display: inline-block;
+
+	min-width: 55px;
+
+	color: #aa7777;
+
+	font-weight: bold;
+}
+
+/* =========================
+   詳細・編集・削除
+   ========================= */
+
+.top-pet-actions {
+	display: grid;
+
+	grid-template-columns:
+
+		1.4fr 1fr 1fr;
+
+	gap: 7px;
+
+	margin-top: 17px;
+}
+
+.top-pet-actions form {
+	margin: 0;
+}
+
+.top-action-button {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 100%;
+
+	min-height: 38px;
+
+	box-sizing: border-box;
+
+	padding: 8px 10px;
+
+	border: none;
+
+	border-radius: 9px;
+
+	text-decoration: none;
+
+	font-size: 13px;
+
+	font-weight: bold;
+
+	cursor: pointer;
+
+	transition: 0.2s;
+}
+
+/* 詳細 */
+
+.top-detail-button {
+	background-color: #729b7f;
+
+	color: white;
+}
+
+/* 編集 */
+
+.top-edit-button {
+	background-color: #f3e3b5;
+
+	color: #725f45;
+}
+
+/* 削除 */
+
+.top-delete-button {
+	background-color: #f7d8d8;
+
+	color: #a25e62;
+}
+
+/* ボタンhover */
+
+.top-action-button:hover {
+	opacity: 0.85;
+
+	transform: translateY(-1px);
+}
+
+/* =========================
+   ペット未登録
+   ========================= */
+
+.top-empty {
+	padding: 45px 20px;
+
+	background-color: white;
+
+	border-radius: 18px;
+
+	text-align: center;
+
+	box-shadow:
+
+		0 4px 15px rgba(80, 65, 60, 0.08);
+}
+
+.top-empty-icon {
+	margin-bottom: 10px;
+
+	font-size: 45px;
+
+	opacity: 0.5;
+}
+
+.top-empty p {
+	margin-bottom: 20px;
+
+	color: #887875;
+}
+
+/* =========================
+   スマホ・タブレット対応
+   ========================= */
+
+@media (max-width: 800px) {
+	.top-pet-grid {
+		grid-template-columns:
+
+			repeat(2, minmax(0, 1fr));
+
+	}
+}
+
+@media (max-width: 600px) {
+	.top-container {
+		padding: 20px 14px 40px;
+
+	}
+
+	.top-title-area h1 {
+		font-size: 21px;
+
+	}
+
+	.top-title-area p {
+		font-size: 12px;
+
+	}
+
+	.top-hero-image {
+		height: 230px;
+
+	}
+
+	.top-hero-placeholder {
+		font-size: 95px;
+
+	}
+
+	.top-section-title {
+		align-items: flex-start;
+
+		flex-direction: column;
+
+	}
+
+	.top-pet-grid {
+		grid-template-columns: 1fr;
+
+	}
+
+	.top-pet-photo {
+		height: 210px;
+
+	}
+}
+
+/* =========================
+   ペットプロフィール画像
+   ========================= */
+
+.pet-image-edit {
+	margin-bottom: 25px;
+}
+
+.pet-profile-preview,
+
+.pet-profile-default {
+	width: 180px;
+
+	height: 180px;
+
+	margin-bottom: 15px;
+
+	border-radius: 18px;
+}
+
+.pet-profile-preview {
+	display: block;
+
+	object-fit: cover;
+
+	border: 1px solid #eee5e2;
+}
+
+.pet-profile-default {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	background: linear-gradient(135deg,
+
+			#fff6f3,
+
+			#f4e7df);
+
+	font-size: 75px;
+}
+
+.pet-image-edit input[type="file"] {
+	margin-top: 5px;
+}
+
+.image-help {
+	margin: 7px 0 0;
+
+	color: #94837f;
+
+	font-size: 12px;
+}
+
+/* =========================
+   PetLog TOPバナー
+   ========================= */
+
+.top-banner {
+	width: 100%;
+
+	margin-bottom: 30px;
+}
+
+.top-banner-image {
+	display: block;
+
+	width: 100%;
+
+	height: auto;
+
+	/* カードっぽい角丸と影をなくす */
+
+	border-radius: 0;
+
+	box-shadow: none;
+}
+
+/* ==================================================
+
+   ペット詳細画面（A案：上品・シンプル）
+
+   ================================================== */
+
+.pet-detail-container {
+	max-width: 1050px;
+
+	margin: 0 auto;
+
+	padding: 28px 24px 60px;
+}
+
+.pet-detail-top-link {
+	display: inline-block;
+
+	margin-bottom: 18px;
+
+	color: #766966;
+
+	font-size: 13px;
+
+	font-weight: 500;
+
+	text-decoration: none;
+}
+
+.pet-detail-top-link:hover {
+	color: #493b38;
+}
+
+/* プロフィール */
+
+.pet-profile-header.modern-profile {
+	position: relative;
+
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	min-height: 190px;
+
+	margin-bottom: 18px;
+
+	padding: 28px 34px;
+
+	overflow: hidden;
+
+	background: #fff;
+
+	border: 1px solid #eee8e4;
+
+	border-radius: 12px;
+
+	box-shadow: 0 4px 18px rgba(73, 59, 56, .05);
+}
+
+.modern-profile-left {
+	position: relative;
+
+	z-index: 2;
+
+	display: flex;
+
+	align-items: center;
+
+	gap: 26px;
+}
+
+.modern-profile .pet-detail-photo {
+	width: 150px;
+
+	height: 150px;
+
+	flex-shrink: 0;
+
+	overflow: hidden;
+
+	background: #f7f4f1;
+
+	border-radius: 10px;
+}
+
+.modern-profile .pet-detail-photo img {
+	display: block;
+
+	width: 100%;
+
+	height: 100%;
+
+	object-fit: cover;
+}
+
+.pet-detail-default {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 100%;
+
+	height: 100%;
+
+	font-size: 70px;
+}
+
+.modern-profile .pet-profile-summary {
+	position: relative;
+
+	z-index: 2;
+
+	min-width: 280px;
+}
+
+.pet-profile-name {
+	display: flex;
+
+	align-items: center;
+
+	gap: 8px;
+}
+
+.modern-profile .pet-profile-name h1 {
+	margin: 0;
+
+	color: #382f2d;
+
+	font-size: 28px;
+
+	font-weight: 700;
+
+	letter-spacing: .02em;
+}
+
+.modern-profile .pet-profile-name span {
+	color: #b89a98;
+
+	font-size: 14px;
+}
+
+.modern-profile-sub {
+	margin: 10px 0 7px;
+
+	color: #706562;
+
+	font-size: 14px;
+}
+
+.modern-dot {
+	margin: 0 4px;
+	color: #b8aaa6;
+}
+
+.pet-profile-birthday {
+	margin: 0 0 16px;
+
+	color: #8a7a76;
+
+	font-size: 13px;
+}
+
+.pet-profile-edit {
+	display: inline-flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	padding: 9px 15px;
+
+	background: #eee1bb;
+
+	color: #5d5044;
+
+	border: 1px solid #e5d5a8;
+
+	border-radius: 6px;
+
+	text-decoration: none;
+
+	font-size: 12px;
+
+	font-weight: 600;
+
+	transition: .2s;
+}
+
+.pet-profile-edit:hover {
+	background: #e7d6a5;
+}
+
+/* 種類別イラスト */
+
+.modern-profile-illustration {
+	position: absolute;
+
+	right: 35px;
+
+	bottom: -5px;
+
+	z-index: 1;
+
+	display: flex;
+
+	align-items: flex-end;
+
+	justify-content: center;
+
+	width: 500px;
+
+	height: 270px;
+
+	pointer-events: none;
+}
+
+.modern-profile-illustration img {
+	display: block;
+
+	width: 100%;
+
+	height: 100%;
+
+	object-fit: contain;
+
+	opacity: .64;
+}
+
+/* 機能メニュー */
+
+.pet-dashboard-nav {
+	display: grid;
+
+	grid-template-columns: repeat(3, 1fr);
+
+	gap: 12px;
+
+	margin-bottom: 18px;
+}
+
+.pet-dashboard-nav a {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	min-height: 46px;
+
+	border-radius: 7px;
+
+	color: #fff;
+
+	text-decoration: none;
+
+	font-size: 14px;
+
+	font-weight: 600;
+
+	transition: transform .15s, opacity .15s;
+}
+
+.pet-dashboard-nav a:hover {
+	transform: translateY(-1px);
+	opacity: .9;
+}
+
+.dashboard-record {
+	background: #d98999;
+}
+
+.dashboard-graph {
+	background: #9487bd;
+}
+
+.dashboard-food {
+	background: #dba75e;
+}
+
+/* 基本・体格・生活・メモ */
+
+.pet-info-grid {
+	display: grid;
+
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+
+	gap: 16px;
+
+	margin-bottom: 16px;
+}
+
+.pet-dashboard-card {
+	padding: 24px 26px;
+
+	background: #fff;
+
+	border: 1px solid #ebe6e2;
+
+	border-radius: 9px;
+
+	box-shadow: 0 2px 10px rgba(73, 59, 56, .035);
+}
+
+.pet-dashboard-card h2 {
+	margin: 0 0 16px;
+
+	padding-bottom: 12px;
+
+	border-bottom: 1px solid #ded6d1;
+
+	color: #403634;
+
+	font-size: 16px;
+
+	font-weight: 700;
+
+	letter-spacing: .02em;
+}
+
+.pet-info-row {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	min-height: 39px;
+
+	padding: 0 2px;
+
+	border-bottom: 1px solid #f0ece9;
+}
+
+.pet-info-row:last-child {
+	border-bottom: none;
+}
+
+.pet-info-row>span:first-child {
+	color: #96847f;
+	font-size: 12px;
+}
+
+.pet-info-row strong {
+	color: #403634;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.pet-detail-memo {
+	margin: 0;
+	color: #625653;
+	font-size: 13px;
+	line-height: 1.9;
+}
+
+/* 医療・ケア */
+
+.pet-care-card {
+	margin: 4px 0 18px;
+
+	padding: 26px;
+
+	background: #fff;
+
+	border: 1px solid #ebe6e2;
+
+	border-radius: 9px;
+
+	box-shadow: 0 2px 10px rgba(73, 59, 56, .035);
+}
+
+.pet-care-title {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: space-between;
+
+	gap: 20px;
+
+	margin-bottom: 20px;
+}
+
+.pet-care-title h2 {
+	margin: 0 0 5px;
+	color: #403634;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.pet-care-title p {
+	margin: 0;
+	color: #958681;
+	font-size: 12px;
+}
+
+.pet-care-grid {
+	display: grid;
+
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+
+	gap: 14px;
+}
+
+.pet-care-item {
+	position: relative;
+
+	min-height: 125px;
+
+	padding: 19px 18px 17px;
+
+	overflow: hidden;
+
+	background: #fbfaf9;
+
+	border: 1px solid #eee9e6;
+
+	border-radius: 7px;
+
+	box-sizing: border-box;
+}
+
+.pet-care-item::before {
+	content: "";
+
+	position: absolute;
+
+	top: 0;
+
+	left: 0;
+
+	width: 100%;
+
+	height: 3px;
+}
+
+.care-vaccine {
+	background: #fffafa;
+}
+
+.care-vaccine::before {
+	background: #dba1aa;
+}
+
+.care-medicine {
+	background: #fffdf7;
+}
+
+.care-medicine::before {
+	background: #d7bd76;
+}
+
+.care-hospital {
+	background: #fafcfb;
+}
+
+.care-hospital::before {
+	background: #93ae9d;
+}
+
+.pet-care-icon {
+	margin-bottom: 10px;
+	font-size: 20px;
+}
+
+.pet-care-item h3 {
+	margin: 0 0 8px;
+	color: #443936;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.pet-care-empty {
+	margin: 0;
+	color: #a0918d;
+	font-size: 11px;
+	line-height: 1.6;
+}
+
+/* 詳細画面レスポンシブ */
+
+@media (max-width: 800px) {
+	.pet-detail-container {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.modern-profile-illustration {
+		right: -30px;
+		width: 400px;
+		opacity: .6;
+	}
+}
+
+@media (max-width: 650px) {
+	.pet-profile-header.modern-profile {
+		min-height: auto;
+		padding: 20px;
+	}
+
+	.modern-profile-left {
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.modern-profile .pet-detail-photo {
+		width: 105px;
+		height: 105px;
+	}
+
+	.modern-profile .pet-profile-name h1 {
+		font-size: 22px;
+	}
+
+	.modern-profile .pet-profile-summary {
+		min-width: 0;
+	}
+
+	.modern-profile-illustration {
+		right: -80px;
+
+		bottom: -20px;
+
+		width: 330px;
+
+		height: 210px;
+
+		opacity: .25;
+
+	}
+
+	.pet-dashboard-nav,
+	.pet-info-grid,
+	.pet-care-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.pet-care-title {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+/* ==================================================
+
+   医療・ケア情報画面
+
+   ================================================== */
+
+.pet-care-page {
+	max-width: 900px;
+
+	padding-top: 30px;
+
+	padding-bottom: 60px;
+}
+
+/* =========================
+   医療・ケア 登録・編集フォーム
+   ========================= */
+
+.care-form {
+	max-width: 620px;
+	margin-top: 24px;
+	padding: 28px 32px;
+	background-color: #ffffff;
+	border: 1px solid #e5dedb;
+	border-radius: 10px;
+	box-shadow: 0 3px 10px rgba(70, 55, 50, 0.05);
+}
+
+/* 1つの入力項目 */
+.care-form-group {
+	margin-bottom: 20px;
+}
+
+/* 入力項目のラベル */
+.care-form-group>label {
+	display: block;
+	margin-bottom: 7px;
+	color: #493b38;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* 医療・ケアの種類選択 */
+.care-type-select {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.care-type-select label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 14px;
+	border: 1px solid #ddd5d1;
+	border-radius: 7px;
+	background-color: #ffffff;
+	color: #675956;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.care-type-select label:hover {
+	background-color: #f8f3f1;
+}
+
+.care-type-select input[type="radio"] {
+	margin: 0;
+	accent-color: #d98999;
+}
+
+/* 選択中の種類 */
+.care-type-select label:has(input[type="radio"]:checked) {
+	border-color: #d98999;
+	background-color: #fbecef;
+	color: #9b5f68;
+}
+
+/* 費用入力 */
+.care-cost-input {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.care-cost-input input {
+	flex: 1;
+}
+
+.care-cost-input span {
+	flex-shrink: 0;
+	color: #675956;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+/* =========================
+   ページ上部
+   ========================= */
+
+.care-page-header {
+	display: flex;
+
+	justify-content: space-between;
+
+	align-items: flex-end;
+
+	gap: 20px;
+
+	margin-top: 12px;
+
+	margin-bottom: 28px;
+}
+
+.care-page-header h1 {
+	margin: 0 0 8px;
+
+	font-size: 28px;
+
+	color: #3f3532;
+}
+
+.care-page-header p {
+	margin: 0;
+
+	font-size: 13px;
+
+	color: #8b7c78;
+}
+
+/* =========================
+   医療・ケア 共通メインボタン
+   「医療・ケア情報を管理」「＋ 新規登録」
+   健康記録ボタンと同じ見た目
+   ========================= */
+
+.pet-care-manage-button,
+.care-add-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: 0 18px;
+	box-sizing: border-box;
+	border: none;
+	border-radius: 7px;
+	background: #d98999;
+	color: #fff;
+	text-decoration: none;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: transform 0.15s, opacity 0.15s;
+}
+
+.care-add-button {
+	flex-shrink: 0;
+}
+
+.pet-care-manage-button:hover,
+.care-add-button:hover {
+	transform: translateY(-1px);
+	opacity: 0.9;
+}
+
+/* =========================
+   絞り込みボタン
+   ========================= */
+
+.care-filter {
+	display: flex;
+
+	gap: 8px;
+
+	margin-bottom: 30px;
+
+	padding-bottom: 16px;
+
+	border-bottom: 1px solid #ddd5d1;
+}
+
+.care-filter-button {
+	padding: 9px 18px;
+
+	border: 1px solid #ddd5d1;
+
+	border-radius: 7px;
+
+	background-color: white;
+
+	color: #675956;
+
+	font-size: 13px;
+
+	font-weight: bold;
+
+	cursor: pointer;
+
+	transition: 0.2s;
+}
+
+.care-filter-button:hover {
+	background-color: #f7f3f1;
+}
+
+.care-filter-button.active {
+	border-color: #df8996;
+
+	background-color: #df8996;
+
+	color: white;
+}
+
+/* =========================
+   記録一覧
+   ========================= */
+
+.care-history {
+	background-color: white;
+
+	border: 1px solid #e5dedb;
+
+	border-radius: 10px;
+
+	padding: 26px 30px;
+
+	box-shadow: 0 3px 10px rgba(70, 55, 50, 0.05);
+}
+
+.care-history>h2 {
+	margin: 0 0 5px;
+
+	padding-bottom: 16px;
+
+	border-bottom: 1px solid #ded6d2;
+
+	color: #403633;
+
+	font-size: 19px;
+}
+
+/* テキスト・日付・数値入力 */
+.care-form-group input[type="text"],
+.care-form-group input[type="date"],
+.care-form-group input[type="number"],
+.care-form-group textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid #ddd5d1;
+	border-radius: 7px;
+	background-color: #ffffff;
+	color: #493b38;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.care-form-group textarea {
+	min-height: 100px;
+	resize: vertical;
+}
+
+/* 入力欄の補足説明 */
+.care-form-group small {
+	display: block;
+	margin-top: 6px;
+	color: #9a8c88;
+	font-size: 11px;
+	line-height: 1.6;
+}
+
+/* =========================
+   1件の記録
+   ========================= */
+
+.care-history-item {
+	display: grid;
+
+	grid-template-columns: 46px 1fr auto;
+
+	align-items: center;
+
+	gap: 16px;
+
+	min-height: 105px;
+
+	padding: 20px 5px;
+
+	border-bottom: 1px solid #eee8e5;
+}
+
+.care-history-item:last-child {
+	border-bottom: none;
+}
+
+/* =========================
+   アイコン
+   ========================= */
+
+.care-history-icon {
+	display: flex;
+
+	align-items: center;
+
+	justify-content: center;
+
+	width: 42px;
+
+	height: 42px;
+
+	border-radius: 50%;
+
+	background-color: #faf3f2;
+
+	font-size: 20px;
+}
+
+/* =========================
+   記録内容
+   ========================= */
+
+.care-history-content {
+	min-width: 0;
+}
+
+.care-history-type {
+	display: inline-block;
+
+	margin-bottom: 5px;
+
+	color: #a97b7e;
+
+	font-size: 11px;
+
+	font-weight: bold;
+}
+
+.care-history-content h3 {
+	margin: 0 0 7px;
+
+	color: #403633;
+
+	font-size: 16px;
+}
+
+.care-history-content p {
+	margin: 3px 0;
+
+	color: #766865;
+
+	font-size: 12px;
+}
+
+.care-history-note {
+	color: #9a8c88 !important;
+}
+
+/* =========================
+   編集・削除
+   ========================= */
+
+.care-history-actions {
+	display: flex;
+
+	gap: 7px;
+}
+
+.care-history-actions button {
+	min-width: 55px;
+
+	padding: 7px 11px;
+
+	border: 1px solid #ddd5d1;
+
+	border-radius: 6px;
+
+	background-color: white;
+
+	color: #655855;
+
+	font-size: 11px;
+
+	font-weight: bold;
+
+	cursor: pointer;
+}
+
+.care-history-actions button:hover {
+	background-color: #f6f2f0;
+}
+
+/* =========================
+   スマホ対応
+   ========================= */
+
+@media (max-width: 600px) {
+	.care-page-header {
+		align-items: flex-start;
+
+		flex-direction: column;
+
+	}
+
+	.care-filter {
+		flex-wrap: wrap;
+
+	}
+
+	.care-filter-button {
+		flex: 1;
+
+		min-width: 120px;
+
+	}
+
+	.care-history {
+		padding: 20px 16px;
+
+	}
+
+	.care-history-item {
+		grid-template-columns: 42px 1fr;
+
+	}
+
+	.care-history-actions {
+		grid-column: 2;
+
+	}
+}
+
+/* 医療・ケア情報の編集・削除ボタン */
+
+.care-action-button {
+	display: inline-block;
+
+	padding: 6px 12px;
+
+	background-color: #ffffff;
+
+	border: 1px solid #d8ccc7;
+
+	border-radius: 6px;
+
+	color: #333333;
+
+	font-size: 13px;
+
+	text-decoration: none;
+
+	cursor: pointer;
+
+	font-family: inherit;
+
+	line-height: 1.4;
+}
+
+.care-action-button:hover {
+	background-color: #f8f3f1;
 }

@@ -66,6 +66,9 @@ public class Pet {
 	// メモ
 	@Size(max = 200, message = "メモは200文字以内で入力してください")
 	private String memo;
+	
+	// プロフィール画像のパス
+	private String imagePath;
 
 	// ===== Getter / Setter =====
 
@@ -171,5 +174,13 @@ public class Pet {
 
 	public void setMemo(String memo) {
 		this.memo = memo;
+	}
+	
+	public String getImagePath() {
+	    return imagePath;
+	}
+
+	public void setImagePath(String imagePath) {
+	    this.imagePath = imagePath;
 	}
 }

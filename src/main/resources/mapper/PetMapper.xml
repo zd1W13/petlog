@@ -6,7 +6,8 @@
 <mapper namespace="com.example.app.mapper.PetMapper">
 
     <!-- 全ペットの一覧を取得する -->
-    <select id="selectAll" resultType="com.example.app.domain.Pet">
+    <select id="selectAll"
+            resultType="com.example.app.domain.Pet">
         SELECT
             id,
             name,
@@ -20,10 +21,12 @@
             body_height AS bodyHeight,
             neutered,
             activity_level AS activityLevel,
-            memo
+            memo,
+            image_path AS imagePath
         FROM pets
         ORDER BY id
     </select>
+
 
     <!-- 指定したIDのペットを1件取得する -->
     <select id="selectById"
@@ -42,16 +45,19 @@
             body_height AS bodyHeight,
             neutered,
             activity_level AS activityLevel,
-            memo
+            memo,
+            image_path AS imagePath
         FROM pets
         WHERE id = #{id}
     </select>
+
 
     <!-- ペット情報を登録する -->
     <insert id="insert"
             parameterType="com.example.app.domain.Pet"
             useGeneratedKeys="true"
             keyProperty="id">
+
         INSERT INTO pets (
             name,
             species,
@@ -64,7 +70,8 @@
             body_height,
             neutered,
             activity_level,
-            memo
+            memo,
+            image_path
         )
         VALUES (
             #{name},
@@ -78,13 +85,17 @@
             #{bodyHeight},
             #{neutered},
             #{activityLevel},
-            #{memo}
+            #{memo},
+            #{imagePath}
         )
+
     </insert>
+
 
     <!-- ペット情報を更新する -->
     <update id="update"
             parameterType="com.example.app.domain.Pet">
+
         UPDATE pets
         SET
             name = #{name},
@@ -98,15 +109,20 @@
             body_height = #{bodyHeight},
             neutered = #{neutered},
             activity_level = #{activityLevel},
-            memo = #{memo}
+            memo = #{memo},
+            image_path = #{imagePath}
         WHERE id = #{id}
+
     </update>
+
 
     <!-- 指定したIDのペット情報を削除する -->
     <delete id="delete"
             parameterType="java.lang.Integer">
+
         DELETE FROM pets
         WHERE id = #{id}
+
     </delete>
 
 </mapper>
